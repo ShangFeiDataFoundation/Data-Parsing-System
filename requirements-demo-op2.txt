@@ -1,0 +1,8 @@
+# Nastran OP2 support for the sample workspace.
+# pyNastran 1.4.1 still declares an outdated numpy<2 constraint. setup.ps1
+# installs these packages with --no-deps after requirements-demo.txt is ready.
+pyNastran==1.4.1
+cpylog==1.6.0
+scipy>=1.14.1,<2
+docopt-ng>=0.9.0
+colorama>=0.4

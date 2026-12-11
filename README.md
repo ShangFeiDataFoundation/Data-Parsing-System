@@ -2,19 +2,23 @@
 
 该目录集成 CAD/CAE 模型、技术文档和时序数据三个解析模块。用户通过统一入口访问系统，各模块分别运行在内部端口。
 
-## 启动
+## 快速部署
 
-双击 `start-system.cmd`，或在 PowerShell 中执行：
+首次部署需要 64 位 Python 3.10-3.13，推荐 Python 3.12。克隆仓库后执行：
 
 ```powershell
-.\start.ps1
+.\setup.ps1
 ```
 
-系统默认地址：
+也可以直接双击 `setup.cmd`。安装完成后双击 `start-system.cmd`，浏览器会打开：
 
 ```text
 http://127.0.0.1:8100
 ```
+
+没有模型密钥时，可双击 `start-offline-demo.cmd` 进行离线规则演示。
+
+完整安装、离线部署、演示数据和故障排查见 [DEPLOYMENT.md](DEPLOYMENT.md)。
 
 停止系统：
 

@@ -1,6 +1,8 @@
 param(
     [switch]$NoBrowser,
-    [switch]$VisibleWindows
+    [switch]$VisibleWindows,
+    [switch]$OfflineDemo,
+    [string]$PythonPath = ""
 )
 
 $ErrorActionPreference = "Stop"
@@ -15,6 +17,24 @@ $env:PYTHONIOENCODING = "utf-8"
 $env:PYTHONUTF8 = "1"
 if (-not $env:PORTAL_INTERNAL_TOKEN) {
     $env:PORTAL_INTERNAL_TOKEN = [guid]::NewGuid().ToString("N")
+}
+if ($OfflineDemo) {
+    $env:LLM_ENABLE_API = "false"
+    $env:LLM_REQUIRED = "false"
+}
+
+$projectPython = if ($PythonPath) {
+    [System.IO.Path]::GetFullPath($PythonPath)
+} else {
+    Join-Path $root ".venv\Scripts\python.exe"
+}
+if ($PythonPath -and -not (Test-Path -LiteralPath $projectPython)) {
+    throw "The specified Python executable does not exist: $projectPython"
+}
+if (-not $PythonPath -and -not (Test-Path -LiteralPath $projectPython)) {
+    Write-Host "Root .venv was not found. Falling back to an existing Python installation." -ForegroundColor Yellow
+    Write-Host "For a reliable clean deployment, run setup.cmd first." -ForegroundColor Yellow
+    $projectPython = ""
 }
 
 function Test-PortInUse {
@@ -34,12 +54,35 @@ function Test-PortInUse {
 
 function Get-ModulePython {
     param([string]$ModuleDirectory)
+    if ($projectPython) {
+        return $projectPython
+    }
     $venvPython = Join-Path $ModuleDirectory ".venv\Scripts\python.exe"
     if (Test-Path -LiteralPath $venvPython) {
         return $venvPython
     }
     $python = Get-Command python -ErrorAction Stop
     return $python.Source
+}
+
+function Test-ModuleDependencies {
+    param(
+        [string]$Name,
+        [string]$Python,
+        [string]$Imports
+    )
+    $previousErrorAction = $ErrorActionPreference
+    $exitCode = 1
+    try {
+        $ErrorActionPreference = "SilentlyContinue"
+        & $Python -c "import $Imports" 1>$null 2>$null
+        $exitCode = $LASTEXITCODE
+    } finally {
+        $ErrorActionPreference = $previousErrorAction
+    }
+    if ($exitCode -ne 0) {
+        throw "$Name dependencies are incomplete. Run setup.cmd or setup.ps1 first."
+    }
 }
 
 function Start-ManagedProcess {
@@ -97,6 +140,7 @@ $definitions = @(
         workdir = (Join-Path $root "modules\cax")
         args = @("-m", "uvicorn", "cax_pipeline.api:create_app", "--factory", "--host", "127.0.0.1", "--port", "8101")
         health = "http://127.0.0.1:8101/api/health"
+        imports = "fastapi, uvicorn, OCP, h5py, matplotlib, pydantic, vtk"
     },
     @{
         name = "document"
@@ -104,6 +148,7 @@ $definitions = @(
         workdir = (Join-Path $root "modules\document")
         args = @("-m", "uvicorn", "app.main:app", "--host", "127.0.0.1", "--port", "8102")
         health = "http://127.0.0.1:8102/health"
+        imports = "fastapi, uvicorn, fitz, jsonschema, markitdown, multipart, PIL"
     },
     @{
         name = "timeseries"
@@ -111,6 +156,7 @@ $definitions = @(
         workdir = (Join-Path $root "modules\timeseries")
         args = @("-m", "uvicorn", "app.main:app", "--host", "127.0.0.1", "--port", "8103")
         health = "http://127.0.0.1:8103/health"
+        imports = "fastapi, uvicorn, pandas, numpy, pydantic_settings, sqlglot"
     },
     @{
         name = "portal"
@@ -118,6 +164,7 @@ $definitions = @(
         workdir = (Join-Path $root "portal")
         args = @("-m", "uvicorn", "app.main:app", "--host", "127.0.0.1", "--port", "8100")
         health = "http://127.0.0.1:8100/health"
+        imports = "fastapi, uvicorn, httpx, pydantic"
     }
 )
 
@@ -129,6 +176,11 @@ foreach ($definition in $definitions) {
     if (-not (Test-Path -LiteralPath $definition.workdir)) {
         throw "Module directory does not exist: $($definition.workdir)"
     }
+    $modulePython = Get-ModulePython -ModuleDirectory $definition.workdir
+    Test-ModuleDependencies `
+        -Name $definition.name `
+        -Python $modulePython `
+        -Imports $definition.imports
 }
 
 $started = @()
@@ -172,6 +224,9 @@ try {
     $url = "http://127.0.0.1:8100"
     Write-Host ""
     Write-Host "System started: $url" -ForegroundColor Green
+    if ($OfflineDemo) {
+        Write-Host "Demo mode: offline/rule-based" -ForegroundColor Yellow
+    }
     Write-Host "Log directory: $logDir"
     Write-Host "Stop command: .\stop.ps1"
     if (-not $NoBrowser) {

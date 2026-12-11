@@ -1,0 +1,11 @@
+# Minimal dependencies for the local three-module demonstration.
+# OCR, development tools, and database-specific drivers are intentionally excluded.
+
+-r modules/cax/requirements-prototype.txt
+-r modules/document/requirements-web.txt
+-r modules/timeseries/requirements-web.txt
+-r portal/requirements.txt
+
+# Keep the shared numerical stack on versions with Windows wheels for Python 3.12/3.13.
+numpy>=1.26,<3
+pandas>=2.2
