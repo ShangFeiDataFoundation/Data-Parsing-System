@@ -1,0 +1,20 @@
+{
+  "report_version": "1.0",
+  "record_id": "0ab9c85763de2151",
+  "kind": "cae",
+  "format": "FLUENT_CFF",
+  "relative_path": "cae/fluent_cff/init_k86S01.cas.h5",
+  "generated_at": "2026-10-30T13:42:04+08:00",
+  "sources": [
+    {
+      "path": "C:\\files\\北航期间\\CAX数据解析\\test_workspace\\cae\\fluent_cff\\init_k86S01.cas.h5",
+      "bytes": 40474148,
+      "mtime_ns": 1793282947349446600
+    },
+    {
+      "path": "C:\\files\\北航期间\\CAX数据解析\\test_workspace\\cae\\fluent_cff\\init_k86S01.dat.h5",
+      "bytes": 4125484,
+      "mtime_ns": 1793282947362853100
+    }
+  ]
+}

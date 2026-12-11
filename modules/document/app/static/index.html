@@ -1,0 +1,398 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>技术文档解析</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="/static/styles.css?v=20261124" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="module-header">
+        <a class="brand" href="/">
+          <span class="brand-mark">D</span>
+          <span class="brand-copy">
+            <strong>技术文档解析</strong>
+            <small>TECHNICAL DOCUMENT PARSING</small>
+          </span>
+        </a>
+        <nav class="workflow-nav" aria-label="文档解析流程">
+          <button class="nav-step active" type="button" data-page="upload">
+            <span>1</span> 文档上传
+          </button>
+          <button class="nav-step" type="button" data-page="parse" disabled>
+            <span>2</span> 结构化解析
+          </button>
+          <button class="nav-step" type="button" data-page="semantic" disabled>
+            <span>3</span> 语义抽取
+          </button>
+          <button class="nav-step" type="button" data-page="visual" disabled>
+            <span>4</span> 结果查看
+          </button>
+        </nav>
+        <div class="header-actions">
+          <span class="health-badge" id="healthBadge">
+            <span class="health-dot"></span>
+            <span id="healthText">连接中</span>
+          </span>
+          <button class="model-button" id="openSettingsButton" type="button">
+            <span class="model-symbol">M</span>
+            <span>
+              <strong>模型设置</strong>
+              <small id="modelButtonStatus">读取中</small>
+            </span>
+          </button>
+        </div>
+      </header>
+
+      <main class="workspace">
+        <section class="workflow-page" id="uploadPage">
+          <div class="page-heading">
+            <div>
+              <span class="eyebrow">数据解析</span>
+              <h1>技术文档解析</h1>
+              <p>对技术文档执行结构解析、文档分类、业务语义抽取、证据定位和结果导出。</p>
+            </div>
+            <div class="heading-meta">
+              <span>当前任务</span>
+              <strong id="uploadRunLabel">尚未开始</strong>
+            </div>
+          </div>
+
+          <div class="ingest-layout">
+            <section class="panel input-panel">
+              <div class="panel-heading">
+                <div>
+                  <span class="eyebrow">输入数据</span>
+                  <h2>选择输入文件</h2>
+                </div>
+                <div class="source-switch">
+                  <button class="source-mode active" type="button" data-source="files">
+                    选择文件
+                  </button>
+                  <button class="source-mode" type="button" data-source="folder">
+                    选择文件夹
+                  </button>
+                </div>
+              </div>
+
+              <input
+                id="fileInput"
+                class="sr-only"
+                type="file"
+                multiple
+                accept=".pdf,.docx,.pptx,.xlsx,.xls,.csv,.txt,.md,.markdown,.html,.htm,.json,.png,.jpg,.jpeg,.tif,.tiff,.bmp,.webp"
+              />
+              <input
+                id="folderInput"
+                class="sr-only"
+                type="file"
+                webkitdirectory
+                multiple
+              />
+
+              <button class="drop-zone" id="chooseFilesButton" type="button">
+                <span class="drop-code">DOC</span>
+                <span class="drop-copy">
+                  <strong id="selectedFilesLabel">选择文档或文件夹</strong>
+                  <small id="fileScanNote">
+                    支持 PDF、Office、文本、Markdown、HTML、图片等常见格式
+                  </small>
+                </span>
+                <span class="drop-action">浏览</span>
+              </button>
+
+              <div class="file-list-wrap">
+                <div class="file-list-head">
+                  <span>待解析文件</span>
+                  <strong id="fileCountLabel">0</strong>
+                </div>
+                <ul class="file-list" id="fileList">
+                  <li class="empty-list">尚未选择文件</li>
+                </ul>
+              </div>
+
+              <div class="option-grid">
+                <label>
+                  <span>解析引擎</span>
+                  <select id="engineSelect"></select>
+                </label>
+                <label>
+                  <span>文档类型</span>
+                  <select id="categorySelect"></select>
+                </label>
+                <label>
+                  <span>业务阶段</span>
+                  <select id="businessStageSelect"></select>
+                </label>
+                <label class="check-field">
+                  <input id="forceReparse" type="checkbox" />
+                  <span>忽略缓存，重新解析</span>
+                </label>
+              </div>
+
+              <div class="panel-actions">
+                <span class="inline-note" id="uploadHint">等待选择文档</span>
+                <button class="button primary" id="startButton" type="button">
+                  开始解析
+                </button>
+              </div>
+            </section>
+
+            <aside class="panel summary-panel">
+              <div class="panel-heading">
+                <div>
+                  <span class="eyebrow">执行说明</span>
+                  <h2>本次解析</h2>
+                </div>
+              </div>
+              <dl class="run-facts">
+                <div><dt>输入方式</dt><dd id="summarySource">文件</dd></div>
+                <div><dt>文档数量</dt><dd id="summaryCount">0</dd></div>
+                <div><dt>结果内容</dt><dd>结构文本 + 语义结果</dd></div>
+                <div><dt>运行方式</dt><dd>后台任务</dd></div>
+              </dl>
+              <div class="model-state" id="modelStatePanel">
+                <span class="model-state-dot"></span>
+                <div>
+                  <strong>模型服务</strong>
+                  <small id="modelStateText">正在读取配置</small>
+                </div>
+              </div>
+            </aside>
+          </div>
+
+          <section class="panel history-panel">
+            <div class="section-heading">
+              <div>
+                <span class="eyebrow">本地记录</span>
+                <h2>解析记录</h2>
+              </div>
+              <button class="button ghost compact" id="refreshHistoryButton" type="button">
+                刷新
+              </button>
+            </div>
+            <div class="history-list" id="historyList"></div>
+          </section>
+        </section>
+
+        <section class="workflow-page hidden" id="parsePage">
+          <div class="run-status-band">
+            <div class="run-status-main">
+              <span class="status-pill" id="jobStatus">等待任务</span>
+              <div>
+                <strong id="jobStage">等待解析</strong>
+                <small id="jobMessage">—</small>
+              </div>
+            </div>
+            <div class="run-progress-block">
+              <div class="run-progress-copy">
+                <span>解析进度</span>
+                <strong id="jobProgressText">0%</strong>
+              </div>
+              <div class="progress-track"><span id="jobProgressBar"></span></div>
+            </div>
+          </div>
+
+          <div class="master-detail">
+            <aside class="resource-sidebar panel">
+              <div class="section-heading">
+                <div>
+                  <span class="eyebrow">文档列表</span>
+                  <h2>解析文档</h2>
+                </div>
+                <span class="count-badge" id="documentCount">0</span>
+              </div>
+              <div class="resource-list" id="documentList"></div>
+            </aside>
+
+            <section class="detail-panel panel" id="parseDetail">
+              <div class="empty-state">
+                <strong>暂无解析结果</strong>
+                <span>文档解析完成后，可在此查看结构内容。</span>
+              </div>
+            </section>
+          </div>
+
+          <div class="page-actions">
+            <button class="button ghost" type="button" data-page="upload">返回上传</button>
+            <button class="button primary" id="toSemanticButton" type="button" disabled>
+              下一步：语义抽取 →
+            </button>
+          </div>
+        </section>
+
+        <section class="workflow-page hidden" id="semanticPage">
+          <div class="page-heading compact">
+            <div>
+              <span class="eyebrow">语义抽取</span>
+              <h1>语义抽取</h1>
+              <p>提取统一业务字段和关系，并保留原文证据、置信度与复核状态。</p>
+            </div>
+            <div class="heading-actions">
+              <button class="button secondary" id="extractAllButton" type="button">
+                提取全部文档
+              </button>
+            </div>
+          </div>
+
+          <div class="batch-status" id="semanticBatchStatus">
+            <span class="status-dot"></span>
+            <span>完成结构解析后可执行语义抽取。</span>
+          </div>
+
+          <div class="master-detail">
+            <aside class="resource-sidebar panel">
+              <div class="section-heading">
+                <div>
+                  <span class="eyebrow">文档</span>
+                  <h2>选择文档</h2>
+                </div>
+                <span class="count-badge" id="semanticDocumentCount">0</span>
+              </div>
+              <div class="resource-list" id="semanticDocumentList"></div>
+            </aside>
+
+            <section class="detail-panel panel">
+              <div class="detail-toolbar">
+                <div>
+                  <span class="eyebrow">当前文档</span>
+                  <h2 id="semanticDocumentTitle">尚未选择</h2>
+                </div>
+                <button class="button primary compact" id="extractCurrentButton" type="button">
+                  提取当前文档
+                </button>
+              </div>
+              <div class="semantic-result" id="semanticResult">
+                <div class="empty-state">
+                  <strong>尚未提取语义结果</strong>
+                  <span>选择文档后可执行语义抽取。</span>
+                </div>
+              </div>
+            </section>
+          </div>
+
+          <div class="page-actions">
+            <button class="button ghost" type="button" data-page="parse">返回解析</button>
+            <button class="button primary" id="toVisualButton" type="button">
+              查看解析结果 →
+            </button>
+          </div>
+        </section>
+
+        <section class="workflow-page hidden" id="visualPage">
+          <div class="page-heading compact">
+            <div>
+              <span class="eyebrow">结果查看</span>
+              <h1>解析结果</h1>
+              <p>查看语义字段汇总和关系图谱，并导出当前资源或语义结果。</p>
+            </div>
+            <div class="heading-actions" id="downloadActions"></div>
+          </div>
+
+          <section class="panel batch-panel">
+            <div class="section-heading">
+              <div>
+                <span class="eyebrow">汇总结果</span>
+                <h2>语义字段汇总</h2>
+              </div>
+              <span class="inline-note" id="visualSummary">0 份文档</span>
+            </div>
+            <div class="table-scroll" id="batchTableWrap">
+              <div class="empty-state"><strong>暂无解析结果</strong></div>
+            </div>
+          </section>
+
+          <section class="visual-layout">
+            <aside class="resource-sidebar panel">
+              <div class="section-heading">
+                <div>
+                  <span class="eyebrow">单文档</span>
+                  <h2>选择文档</h2>
+                </div>
+              </div>
+              <div class="resource-list" id="visualDocumentList"></div>
+            </aside>
+            <section class="graph-panel panel">
+              <div class="detail-toolbar">
+                <div>
+                  <span class="eyebrow">关系图谱</span>
+                  <h2 id="graphTitle">尚无图谱</h2>
+                </div>
+                <div class="graph-actions">
+                  <select id="graphLayout">
+                    <option value="cose">关系布局</option>
+                    <option value="circle">环形布局</option>
+                    <option value="grid">网格布局</option>
+                    <option value="breadthfirst">流程布局</option>
+                  </select>
+                  <button class="button ghost compact" id="fitGraphButton" type="button">
+                    适应窗口
+                  </button>
+                </div>
+              </div>
+              <div class="graph-workspace">
+                <div class="graph-canvas" id="graphCanvas">
+                  <div class="empty-state">完成语义抽取后显示字段关系。</div>
+                </div>
+                <aside class="graph-detail">
+                  <h3>节点详情</h3>
+                  <div id="graphSelection">点击节点或关系边查看详情。</div>
+                  <h3>原文证据</h3>
+                  <div id="graphEvidence">选择字段后显示原文证据。</div>
+                </aside>
+              </div>
+            </section>
+          </section>
+
+          <div class="page-actions">
+            <button class="button ghost" type="button" data-page="semantic">返回语义抽取</button>
+            <button class="button ghost" type="button" data-page="upload">新建解析任务</button>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <div class="modal-backdrop hidden" id="settingsModal" role="dialog" aria-modal="true">
+      <div class="settings-dialog">
+        <div class="dialog-head">
+          <div>
+            <span class="eyebrow">模型连接</span>
+            <h2>模型连接设置</h2>
+          </div>
+          <button class="icon-close" id="closeSettingsButton" type="button">×</button>
+        </div>
+        <p class="settings-status" id="settingsStatus">正在读取配置。</p>
+        <label class="settings-field">
+          <span>API 地址</span>
+          <input id="settingsBaseUrl" autocomplete="off" placeholder="https://api.deepseek.com" />
+        </label>
+        <label class="settings-field">
+          <span>模型名称</span>
+          <input id="settingsModel" autocomplete="off" placeholder="deepseek-flash" />
+        </label>
+        <label class="settings-field">
+          <span>API 密钥</span>
+          <input
+            id="settingsApiKey"
+            type="password"
+            autocomplete="new-password"
+            placeholder="已配置时可留空"
+          />
+        </label>
+        <p class="settings-note">
+          密钥仅保存在本机运行目录；外部接口必须使用 HTTPS。保存前会执行连接和 JSON 模式测试。
+        </p>
+        <div class="dialog-actions">
+          <button class="button ghost" id="testSettingsButton" type="button">测试连接</button>
+          <button class="button primary" id="saveSettingsButton" type="button">测试并保存</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="toast-region" id="toastRegion" aria-live="polite"></div>
+    <script src="/static/vendor/cytoscape-3.33.1.min.js"></script>
+    <script src="/static/app.js?v=20261124"></script>
+  </body>
+</html>

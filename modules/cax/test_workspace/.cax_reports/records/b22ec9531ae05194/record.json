@@ -1,0 +1,725 @@
+{
+  "schema_version": "2.1",
+  "data_type": "cad",
+  "source": {
+    "primary_format": "IGES",
+    "files": [
+      {
+        "role": "model",
+        "path": "C:\\files\\北航期间\\商飞高质量数据集\\合并版\\modules\\cax\\test_workspace\\cad\\hex_nut.igs",
+        "format": "IGES",
+        "bytes": 23085,
+        "sha256": "bca5d8da577d6c138c6ef717ee809e0867ca3f5d5841449d7d4eecaa343ce308",
+        "hash_skipped": false,
+        "hash_skip_reason": null
+      }
+    ],
+    "parser": {
+      "name": "cad_pipeline",
+      "version": "0.4 (OCP; STEP+IGES)"
+    },
+    "parsed_at": "2026-11-27T19:10:16+08:00",
+    "solver": null,
+    "dataset": null
+  },
+  "meta": {
+    "validation": {
+      "is_valid": true,
+      "warnings": [],
+      "errors": []
+    },
+    "provenance": {
+      "source_files": [
+        "C:\\files\\北航期间\\商飞高质量数据集\\合并版\\modules\\cax\\test_workspace\\cad\\hex_nut.igs"
+      ],
+      "steps": [
+        "read_iges",
+        "extract_geometry",
+        "recognize_features",
+        "extract_assembly",
+        "render_views",
+        "visual_describe",
+        "schema_validate"
+      ]
+    },
+    "capabilities": {
+      "geometry": true,
+      "mesh": false,
+      "setup": false,
+      "results": false,
+      "render": true,
+      "vision": true
+    },
+    "tags": [
+      "iges"
+    ],
+    "domain": "commercial_aircraft",
+    "classification": {
+      "taxonomy_version": "cax-classification/1.0",
+      "facets": [
+        {
+          "key": "schema.version",
+          "label_zh": "Schema 版本",
+          "layer": "metadata",
+          "category": "technical",
+          "subcategory": null,
+          "origin": "declared",
+          "value_type": "string",
+          "json_pointer": "/schema_version",
+          "unit": null,
+          "confidence": null,
+          "item_count": null
+        },
+        {
+          "key": "resource.data_type",
+          "label_zh": "资源数据类型",
+          "layer": "metadata",
+          "category": "identity",
+          "subcategory": null,
+          "origin": "declared",
+          "value_type": "string",
+          "json_pointer": "/data_type",
+          "unit": null,
+          "confidence": null,
+          "item_count": null
+        },
+        {
+          "key": "source.format",
+          "label_zh": "主输入格式",
+          "layer": "metadata",
+          "category": "source_file",
+          "subcategory": null,
+          "origin": "declared",
+          "value_type": "string",
+          "json_pointer": "/source/primary_format",
+          "unit": null,
+          "confidence": null,
+          "item_count": null
+        },
+        {
+          "key": "source.parser",
+          "label_zh": "解析器",
+          "layer": "metadata",
+          "category": "technical",
+          "subcategory": null,
+          "origin": "declared",
+          "value_type": "table",
+          "json_pointer": "/source/parser",
+          "unit": null,
+          "confidence": null,
+          "item_count": 2
+        },
+        {
+          "key": "source.parsed_at",
+          "label_zh": "解析时间",
+          "layer": "metadata",
+          "category": "lineage",
+          "subcategory": null,
+          "origin": "observed",
+          "value_type": "string",
+          "json_pointer": "/source/parsed_at",
+          "unit": null,
+          "confidence": null,
+          "item_count": null
+        },
+        {
+          "key": "source.file.0.path",
+          "label_zh": "model 来源路径",
+          "layer": "metadata",
+          "category": "source_file",
+          "subcategory": null,
+          "origin": "declared",
+          "value_type": "string",
+          "json_pointer": "/source/files/0/path",
+          "unit": null,
+          "confidence": null,
+          "item_count": null
+        },
+        {
+          "key": "source.file.0.format",
+          "label_zh": "model 来源格式",
+          "layer": "metadata",
+          "category": "source_file",
+          "subcategory": null,
+          "origin": "declared",
+          "value_type": "string",
+          "json_pointer": "/source/files/0/format",
+          "unit": null,
+          "confidence": null,
+          "item_count": null
+        },
+        {
+          "key": "source.file.0.bytes",
+          "label_zh": "model 来源大小",
+          "layer": "metadata",
+          "category": "source_file",
+          "subcategory": null,
+          "origin": "observed",
+          "value_type": "scalar",
+          "json_pointer": "/source/files/0/bytes",
+          "unit": "byte",
+          "confidence": null,
+          "item_count": null
+        },
+        {
+          "key": "source.file.0.sha256",
+          "label_zh": "model 文件哈希",
+          "layer": "metadata",
+          "category": "source_file",
+          "subcategory": null,
+          "origin": "observed",
+          "value_type": "string",
+          "json_pointer": "/source/files/0/sha256",
+          "unit": null,
+          "confidence": null,
+          "item_count": null
+        },
+        {
+          "key": "meta.validation",
+          "label_zh": "校验结果",
+          "layer": "metadata",
+          "category": "quality",
+          "subcategory": null,
+          "origin": "observed",
+          "value_type": "table",
+          "json_pointer": "/meta/validation",
+          "unit": null,
+          "confidence": null,
+          "item_count": 3
+        },
+        {
+          "key": "meta.provenance",
+          "label_zh": "处理溯源",
+          "layer": "metadata",
+          "category": "lineage",
+          "subcategory": null,
+          "origin": "observed",
+          "value_type": "table",
+          "json_pointer": "/meta/provenance",
+          "unit": null,
+          "confidence": null,
+          "item_count": 2
+        },
+        {
+          "key": "meta.capabilities",
+          "label_zh": "数据能力",
+          "layer": "metadata",
+          "category": "capability",
+          "subcategory": null,
+          "origin": "declared",
+          "value_type": "table",
+          "json_pointer": "/meta/capabilities",
+          "unit": null,
+          "confidence": null,
+          "item_count": 6
+        },
+        {
+          "key": "meta.tags",
+          "label_zh": "业务标签",
+          "layer": "metadata",
+          "category": "identity",
+          "subcategory": null,
+          "origin": "declared",
+          "value_type": "array",
+          "json_pointer": "/meta/tags",
+          "unit": null,
+          "confidence": null,
+          "item_count": 1
+        },
+        {
+          "key": "meta.domain",
+          "label_zh": "业务领域",
+          "layer": "metadata",
+          "category": "identity",
+          "subcategory": null,
+          "origin": "declared",
+          "value_type": "string",
+          "json_pointer": "/meta/domain",
+          "unit": null,
+          "confidence": null,
+          "item_count": null
+        },
+        {
+          "key": "cad.product.name",
+          "label_zh": "产品名称",
+          "layer": "metadata",
+          "category": "identity",
+          "subcategory": null,
+          "origin": "declared",
+          "value_type": "string",
+          "json_pointer": "/content/product/name",
+          "unit": null,
+          "confidence": null,
+          "item_count": null
+        },
+        {
+          "key": "cad.product.units",
+          "label_zh": "产品单位",
+          "layer": "metadata",
+          "category": "technical",
+          "subcategory": null,
+          "origin": "declared",
+          "value_type": "string",
+          "json_pointer": "/content/product/units",
+          "unit": null,
+          "confidence": null,
+          "item_count": null
+        },
+        {
+          "key": "cad.part.0.name",
+          "label_zh": "Filename.iges 名称",
+          "layer": "metadata",
+          "category": "identity",
+          "subcategory": null,
+          "origin": "declared",
+          "value_type": "string",
+          "json_pointer": "/content/parts/0/name",
+          "unit": null,
+          "confidence": null,
+          "item_count": null
+        },
+        {
+          "key": "cad.part.0.bbox",
+          "label_zh": "Filename.iges 包围盒",
+          "layer": "data",
+          "category": "geometry",
+          "subcategory": "dimensions",
+          "origin": "computed",
+          "value_type": "table",
+          "json_pointer": "/content/parts/0/bbox",
+          "unit": "mm",
+          "confidence": null,
+          "item_count": 6
+        },
+        {
+          "key": "cad.part.0.volume",
+          "label_zh": "Filename.iges 体积",
+          "layer": "data",
+          "category": "geometry",
+          "subcategory": "mass_properties",
+          "origin": "computed",
+          "value_type": "scalar",
+          "json_pointer": "/content/parts/0/mass_props/volume",
+          "unit": "mm³",
+          "confidence": null,
+          "item_count": null
+        },
+        {
+          "key": "cad.part.0.surface_area",
+          "label_zh": "Filename.iges 表面积",
+          "layer": "data",
+          "category": "geometry",
+          "subcategory": "mass_properties",
+          "origin": "computed",
+          "value_type": "scalar",
+          "json_pointer": "/content/parts/0/mass_props/surface_area",
+          "unit": "mm²",
+          "confidence": null,
+          "item_count": null
+        },
+        {
+          "key": "cad.part.0.is_closed",
+          "label_zh": "Filename.iges 闭合状态",
+          "layer": "data",
+          "category": "topology",
+          "subcategory": null,
+          "origin": "computed",
+          "value_type": "boolean",
+          "json_pointer": "/content/parts/0/is_closed",
+          "unit": null,
+          "confidence": null,
+          "item_count": null
+        },
+        {
+          "key": "cad.part.0.topology",
+          "label_zh": "Filename.iges 拓扑",
+          "layer": "data",
+          "category": "topology",
+          "subcategory": null,
+          "origin": "computed",
+          "value_type": "table",
+          "json_pointer": "/content/parts/0/topology",
+          "unit": null,
+          "confidence": null,
+          "item_count": 5
+        },
+        {
+          "key": "cad.part.0.face_types",
+          "label_zh": "Filename.iges 面类型",
+          "layer": "data",
+          "category": "feature",
+          "subcategory": "surface_types",
+          "origin": "computed",
+          "value_type": "array",
+          "json_pointer": "/content/parts/0/face_types",
+          "unit": null,
+          "confidence": null,
+          "item_count": 2
+        },
+        {
+          "key": "cad.part.0.features",
+          "label_zh": "Filename.iges 设计特征",
+          "layer": "data",
+          "category": "feature",
+          "subcategory": null,
+          "origin": "computed",
+          "value_type": "array",
+          "json_pointer": "/content/parts/0/features",
+          "unit": null,
+          "confidence": null,
+          "item_count": 1
+        },
+        {
+          "key": "cad.assembly",
+          "label_zh": "装配关系",
+          "layer": "data",
+          "category": "assembly",
+          "subcategory": null,
+          "origin": "computed",
+          "value_type": "array",
+          "json_pointer": "/content/assembly/instances",
+          "unit": null,
+          "confidence": null,
+          "item_count": 1
+        },
+        {
+          "key": "cad.rendered_views",
+          "label_zh": "渲染资源",
+          "layer": "data",
+          "category": "asset",
+          "subcategory": null,
+          "origin": "computed",
+          "value_type": "array",
+          "json_pointer": "/content/rendered_views",
+          "unit": null,
+          "confidence": null,
+          "item_count": 4
+        },
+        {
+          "key": "visual.profile",
+          "label_zh": "视觉画像",
+          "layer": "data",
+          "category": "visual_semantic",
+          "subcategory": null,
+          "origin": "inferred",
+          "value_type": "table",
+          "json_pointer": "/content/visual/profile",
+          "unit": null,
+          "confidence": 0.97,
+          "item_count": 11
+        },
+        {
+          "key": "visual.summary",
+          "label_zh": "视觉摘要",
+          "layer": "data",
+          "category": "visual_semantic",
+          "subcategory": null,
+          "origin": "inferred",
+          "value_type": "string",
+          "json_pointer": "/content/visual/summary",
+          "unit": null,
+          "confidence": null,
+          "item_count": null
+        },
+        {
+          "key": "visual.model",
+          "label_zh": "视觉模型",
+          "layer": "metadata",
+          "category": "technical",
+          "subcategory": null,
+          "origin": "observed",
+          "value_type": "string",
+          "json_pointer": "/content/visual/model",
+          "unit": null,
+          "confidence": null,
+          "item_count": null
+        },
+        {
+          "key": "visual.provider",
+          "label_zh": "视觉服务提供方",
+          "layer": "metadata",
+          "category": "technical",
+          "subcategory": null,
+          "origin": "observed",
+          "value_type": "string",
+          "json_pointer": "/content/visual/provider",
+          "unit": null,
+          "confidence": null,
+          "item_count": null
+        },
+        {
+          "key": "visual.analyzed_at",
+          "label_zh": "视觉分析时间",
+          "layer": "metadata",
+          "category": "lineage",
+          "subcategory": null,
+          "origin": "observed",
+          "value_type": "string",
+          "json_pointer": "/content/visual/analyzed_at",
+          "unit": null,
+          "confidence": null,
+          "item_count": null
+        }
+      ],
+      "summary": [
+        {
+          "layer": "data",
+          "category": "geometry",
+          "label_zh": "几何度量",
+          "field_count": 3
+        },
+        {
+          "layer": "data",
+          "category": "topology",
+          "label_zh": "拓扑结构",
+          "field_count": 2
+        },
+        {
+          "layer": "data",
+          "category": "feature",
+          "label_zh": "设计特征",
+          "field_count": 2
+        },
+        {
+          "layer": "data",
+          "category": "assembly",
+          "label_zh": "装配关系",
+          "field_count": 1
+        },
+        {
+          "layer": "data",
+          "category": "visual_semantic",
+          "label_zh": "视觉语义",
+          "field_count": 2
+        },
+        {
+          "layer": "data",
+          "category": "asset",
+          "label_zh": "派生资源",
+          "field_count": 1
+        },
+        {
+          "layer": "metadata",
+          "category": "identity",
+          "label_zh": "资源身份",
+          "field_count": 5
+        },
+        {
+          "layer": "metadata",
+          "category": "source_file",
+          "label_zh": "来源文件",
+          "field_count": 5
+        },
+        {
+          "layer": "metadata",
+          "category": "technical",
+          "label_zh": "技术信息",
+          "field_count": 5
+        },
+        {
+          "layer": "metadata",
+          "category": "lineage",
+          "label_zh": "处理链路",
+          "field_count": 3
+        },
+        {
+          "layer": "metadata",
+          "category": "quality",
+          "label_zh": "质量信息",
+          "field_count": 1
+        },
+        {
+          "layer": "metadata",
+          "category": "capability",
+          "label_zh": "能力声明",
+          "field_count": 1
+        }
+      ]
+    }
+  },
+  "content": {
+    "product": {
+      "name": "Filename.iges",
+      "author": null,
+      "units": "MILLIMETRE",
+      "schema": null,
+      "standard": null
+    },
+    "parts": [
+      {
+        "id": "cad",
+        "name": "Filename.iges",
+        "bbox": {
+          "xmin": -8.660261820410879,
+          "ymin": -10.000007782410878,
+          "zmin": -7.782411573750945e-06,
+          "xmax": 8.660261820410879,
+          "ymax": 10.000007782410878,
+          "zmax": 6.000007782414051
+        },
+        "mass_props": {
+          "volume": 1257.252831986063,
+          "surface_area": 929.8807247421178
+        },
+        "is_closed": true,
+        "topology": {
+          "solids": 1,
+          "shells": 1,
+          "faces": 9,
+          "edges": 42,
+          "vertices": 84
+        },
+        "face_types": [
+          {
+            "type": "PLANE",
+            "count": 8
+          },
+          {
+            "type": "CYLINDER",
+            "count": 1
+          }
+        ],
+        "features": [
+          {
+            "id": "F0000",
+            "type": "cylindrical",
+            "confidence": 0.4,
+            "params": {
+              "subtype": "cylindrical",
+              "radius": 4.0,
+              "axis": [
+                0.0,
+                0.0,
+                1.0
+              ],
+              "location": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "depth": 6.0
+            },
+            "face_count": 1
+          }
+        ]
+      }
+    ],
+    "assembly": {
+      "instances": [
+        {
+          "id": "I1",
+          "name": "cad_SUB0",
+          "ref": "cad_SUB0",
+          "placement": [
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "children": []
+        }
+      ]
+    },
+    "rendered_views": [
+      {
+        "view": "iso",
+        "path": "renders/hex_nut_iso.png",
+        "mime_type": "image/png",
+        "bytes": 46897,
+        "sha256": "11d4ae113bb90954ea0be2933ab86d8a8c9fdb454c0135f9700255c3b7acd3bd",
+        "width": 900,
+        "height": 700,
+        "error": null
+      },
+      {
+        "view": "front",
+        "path": "renders/hex_nut_front.png",
+        "mime_type": "image/png",
+        "bytes": 8876,
+        "sha256": "85cd3cdd8b45f70a78323227be8da4ac03c4c108dcf2c2c22f3043001b7f46d4",
+        "width": 900,
+        "height": 700,
+        "error": null
+      },
+      {
+        "view": "top",
+        "path": "renders/hex_nut_top.png",
+        "mime_type": "image/png",
+        "bytes": 46912,
+        "sha256": "edbbb4e9bb4f165a878dccf65554b2cdd903f25947eb7dc53046e4b97cd501ea",
+        "width": 900,
+        "height": 700,
+        "error": null
+      },
+      {
+        "view": "right",
+        "path": "renders/hex_nut_right.png",
+        "mime_type": "image/png",
+        "bytes": 9804,
+        "sha256": "748e46ca6fd60feb1716620cfee874a4311685e57c5bb26507179044899eecfb",
+        "width": 900,
+        "height": 700,
+        "error": null
+      }
+    ],
+    "visual": {
+      "kind": "vlm",
+      "summary": "CAD 视觉判断：六角螺母；主要特征：六边形外轮廓、中心圆柱通孔、扁平短圆柱体、无法兰、无槽、单件",
+      "model": "deepseek-flash",
+      "provider": "deepseek",
+      "analyzed_at": "2026-11-27T19:10:16+08:00",
+      "profile": {
+        "primary_class": "nut",
+        "display_name_zh": "六角螺母",
+        "aliases_zh": [
+          "六角螺帽",
+          "六边形螺母",
+          "标准六角螺母"
+        ],
+        "aliases_en": [
+          "hex nut",
+          "hexagonal nut",
+          "nut"
+        ],
+        "shape_traits": [
+          "六边形外轮廓",
+          "中心圆柱通孔",
+          "扁平短圆柱体",
+          "无法兰",
+          "无槽",
+          "单件"
+        ],
+        "functional_guess": "与螺栓或螺柱配合，用于夹紧和紧固连接件",
+        "confidence": 0.97,
+        "evidence": [
+          "俯视图呈现清晰的正六边形外轮廓，中心为圆形通孔",
+          "前视图和右视图显示零件高度较小，外形规整，呈扁平块状",
+          "等轴测图同时可见六边形侧壁和中心贯穿孔，符合标准六角螺母外形"
+        ],
+        "search_text_zh": "六角螺母 六边形外轮廓 中心通孔 紧固件",
+        "search_text_en": "hex nut hexagonal nut center through hole fastener",
+        "objects": [
+          {
+            "name_zh": "六角螺母",
+            "name_en": "hex nut",
+            "count": 1,
+            "confidence": 0.97
+          }
+        ]
+      },
+      "error": null
+    }
+  }
+}

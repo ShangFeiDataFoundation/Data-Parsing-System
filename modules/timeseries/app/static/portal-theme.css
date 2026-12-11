@@ -1,0 +1,93 @@
+html.embedded {
+  background: #f4f7f9;
+}
+
+html.embedded body {
+  background: #f4f7f9;
+}
+
+html.embedded .workflow-header {
+  position: sticky;
+  top: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 8px;
+  min-height: 0;
+  padding: 7px 12px;
+  background: rgba(248, 251, 252, 0.97);
+  border-bottom: 1px solid #dfe5ec;
+  box-shadow: 0 4px 14px rgba(23, 32, 51, 0.05);
+}
+
+html.embedded .workflow-header .brand {
+  display: none;
+}
+
+html.embedded .workflow-header .header-actions {
+  display: flex;
+}
+
+html.embedded .header-actions .health-badge,
+html.embedded .header-actions .text-link {
+  display: none;
+}
+
+html.embedded .model-button {
+  padding: 5px 8px;
+  color: #203a66;
+  border-color: #dfe5ec;
+  background: #ffffff;
+}
+
+html.embedded .model-button:hover {
+  background: #f4f7f9;
+}
+
+html.embedded .model-button-mark {
+  color: #0f766e;
+  background: #e7f5f2;
+}
+
+html.embedded .model-button small {
+  color: #778398;
+}
+
+html.embedded .workflow-nav {
+  width: 100%;
+  justify-content: center;
+  padding: 3px;
+  border-radius: 8px;
+  background: #f2f6f8;
+}
+
+html.embedded .nav-step {
+  flex: 1;
+  justify-content: center;
+  min-height: 38px;
+}
+
+html.embedded .nav-step.active {
+  color: #ffffff;
+  background: var(--navy);
+}
+
+html.embedded .workspace-shell {
+  width: 100%;
+  max-width: none;
+  padding: 18px;
+}
+
+html.embedded .workflow-page {
+  min-height: calc(100vh - 36px);
+}
+
+@media (max-width: 760px) {
+  html.embedded .workspace-shell {
+    padding: 12px;
+  }
+
+  html.embedded .model-button > span:last-child {
+    display: none;
+  }
+}

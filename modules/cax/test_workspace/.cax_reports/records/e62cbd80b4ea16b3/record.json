@@ -1,0 +1,245 @@
+{
+  "schema_version": "2.0",
+  "data_type": "cad",
+  "source": {
+    "primary_format": "IGES",
+    "files": [
+      {
+        "role": "model",
+        "path": "C:\\files\\北航期间\\CAX数据解析\\test_workspace\\cad\\hex_nut.igs",
+        "format": "IGES",
+        "bytes": 23085,
+        "sha256": "bca5d8da577d6c138c6ef717ee809e0867ca3f5d5841449d7d4eecaa343ce308",
+        "hash_skipped": false,
+        "hash_skip_reason": null
+      }
+    ],
+    "parser": {
+      "name": "cad_pipeline",
+      "version": "0.4 (OCP; STEP+IGES)"
+    },
+    "parsed_at": "2026-10-30T13:41:18+08:00",
+    "solver": null,
+    "dataset": null
+  },
+  "meta": {
+    "validation": {
+      "is_valid": true,
+      "warnings": [],
+      "errors": []
+    },
+    "provenance": {
+      "source_files": [
+        "C:\\files\\北航期间\\CAX数据解析\\test_workspace\\cad\\hex_nut.igs"
+      ],
+      "steps": [
+        "read_iges",
+        "extract_geometry",
+        "recognize_features",
+        "extract_assembly",
+        "render_views",
+        "visual_describe",
+        "schema_validate"
+      ]
+    },
+    "capabilities": {
+      "geometry": true,
+      "mesh": false,
+      "setup": false,
+      "results": false,
+      "render": true,
+      "vision": true
+    },
+    "tags": [
+      "iges"
+    ],
+    "domain": "commercial_aircraft"
+  },
+  "content": {
+    "product": {
+      "name": "Filename.iges",
+      "author": null,
+      "units": "MILLIMETRE",
+      "schema": null,
+      "standard": null
+    },
+    "parts": [
+      {
+        "id": "cad",
+        "name": "Filename.iges",
+        "bbox": {
+          "xmin": -8.660261820410879,
+          "ymin": -10.000007782410878,
+          "zmin": -7.782411573750945e-06,
+          "xmax": 8.660261820410879,
+          "ymax": 10.000007782410878,
+          "zmax": 6.000007782414051
+        },
+        "mass_props": {
+          "volume": 1257.252831986063,
+          "surface_area": 929.8807247421178
+        },
+        "is_closed": true,
+        "topology": {
+          "solids": 1,
+          "shells": 1,
+          "faces": 9,
+          "edges": 42,
+          "vertices": 84
+        },
+        "face_types": [
+          {
+            "type": "PLANE",
+            "count": 8
+          },
+          {
+            "type": "CYLINDER",
+            "count": 1
+          }
+        ],
+        "features": [
+          {
+            "id": "F0000",
+            "type": "cylindrical",
+            "confidence": 0.4,
+            "params": {
+              "subtype": "cylindrical",
+              "radius": 4.0,
+              "axis": [
+                0.0,
+                0.0,
+                1.0
+              ],
+              "location": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "depth": 6.0
+            },
+            "face_count": 1
+          }
+        ]
+      }
+    ],
+    "assembly": {
+      "instances": [
+        {
+          "id": "I1",
+          "name": "cad_SUB0",
+          "ref": "cad_SUB0",
+          "placement": [
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "children": []
+        }
+      ]
+    },
+    "rendered_views": [
+      {
+        "view": "iso",
+        "path": "renders/hex_nut_iso.png",
+        "mime_type": "image/png",
+        "bytes": 46897,
+        "sha256": "11d4ae113bb90954ea0be2933ab86d8a8c9fdb454c0135f9700255c3b7acd3bd",
+        "width": 900,
+        "height": 700,
+        "error": null
+      },
+      {
+        "view": "front",
+        "path": "renders/hex_nut_front.png",
+        "mime_type": "image/png",
+        "bytes": 8876,
+        "sha256": "85cd3cdd8b45f70a78323227be8da4ac03c4c108dcf2c2c22f3043001b7f46d4",
+        "width": 900,
+        "height": 700,
+        "error": null
+      },
+      {
+        "view": "top",
+        "path": "renders/hex_nut_top.png",
+        "mime_type": "image/png",
+        "bytes": 46912,
+        "sha256": "edbbb4e9bb4f165a878dccf65554b2cdd903f25947eb7dc53046e4b97cd501ea",
+        "width": 900,
+        "height": 700,
+        "error": null
+      },
+      {
+        "view": "right",
+        "path": "renders/hex_nut_right.png",
+        "mime_type": "image/png",
+        "bytes": 9804,
+        "sha256": "748e46ca6fd60feb1716620cfee874a4311685e57c5bb26507179044899eecfb",
+        "width": 900,
+        "height": 700,
+        "error": null
+      }
+    ],
+    "visual": {
+      "kind": "vlm",
+      "summary": "CAD 视觉判断：六角螺母；主要特征：六边形外轮廓、中心圆柱通孔、扁平盘状厚度、六个等分外侧平面、无法兰、无槽、无阵列孔",
+      "model": "deepseek-flash",
+      "provider": "deepseek",
+      "analyzed_at": "2026-10-30T13:41:18+08:00",
+      "profile": {
+        "primary_class": "nut",
+        "display_name_zh": "六角螺母",
+        "aliases_zh": [
+          "六角螺帽",
+          "六方螺母",
+          "标准六角螺母"
+        ],
+        "aliases_en": [
+          "hex nut",
+          "hexagonal nut",
+          "standard hex nut"
+        ],
+        "shape_traits": [
+          "六边形外轮廓",
+          "中心圆柱通孔",
+          "扁平盘状厚度",
+          "六个等分外侧平面",
+          "无法兰",
+          "无槽",
+          "无阵列孔"
+        ],
+        "functional_guess": "与螺栓或螺柱配合，通过螺纹连接紧固两个或多个零件",
+        "confidence": 0.98,
+        "evidence": [
+          "俯视图显示正六边形外轮廓与居中的圆形通孔",
+          "等轴测图显示六棱柱外形、厚度远小于外接圆直径，中心通孔贯穿",
+          "前视图和右视图显示扁平矩形轮廓，厚度一致，无凸缘或台阶",
+          "各视图未见法兰、槽、沉孔或阵列孔特征"
+        ],
+        "search_text_zh": "六角螺母 六边形外轮廓 中心通孔 紧固件",
+        "search_text_en": "hex nut hexagonal outer profile central through hole fastener",
+        "objects": [
+          {
+            "name_zh": "六角螺母",
+            "name_en": "hex nut",
+            "count": 1,
+            "confidence": 0.98
+          }
+        ]
+      },
+      "error": null
+    }
+  }
+}

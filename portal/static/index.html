@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#203a66" />
+    <title>商用飞机数据解析系统</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="/static/styles.css?v=20261124" />
+  </head>
+  <body>
+    <div class="portal-shell">
+      <header class="portal-header">
+        <a class="portal-brand" href="/" data-route="/" aria-label="返回平台首页">
+          <span class="brand-mark" aria-hidden="true">AD</span>
+          <span class="brand-copy">
+            <strong>商用飞机数据解析系统</strong>
+            <small>AIRCRAFT DATA PARSING SYSTEM</small>
+          </span>
+        </a>
+
+        <nav class="portal-nav" aria-label="系统模块">
+          <a href="/" data-route="/">首页</a>
+          <a href="/cax" data-route="/cax">CAX 数据</a>
+          <a href="/document" data-route="/document">文档数据</a>
+          <a href="/timeseries" data-route="/timeseries">时序数据</a>
+          <a href="/tasks" data-route="/tasks">任务中心</a>
+        </nav>
+
+        <div class="portal-status" title="模块服务状态">
+          <span class="status-dot" id="overallStatusDot"></span>
+          <span id="overallStatusText">检查服务中</span>
+          <button class="portal-model-button" id="openModelSettingsButton" type="button">
+            <span>M</span>
+            模型配置
+          </button>
+          <button class="icon-button" id="refreshHealthButton" type="button" title="刷新状态">
+            ↻
+          </button>
+        </div>
+      </header>
+
+      <main class="portal-main">
+        <section class="home-view" id="homeView">
+          <div class="hero-panel">
+            <div class="hero-copy">
+              <span class="eyebrow">DATA PARSING</span>
+              <h1>CAX、文档与时序数据解析</h1>
+              <p>
+                面向 CAD/CAE 模型、技术文档和时序数据，提供结构化解析、内容抽取、
+                分类检索与结果导出。
+              </p>
+            </div>
+            <div class="hero-metrics">
+              <div>
+                <strong>3</strong>
+                <span>功能模块</span>
+              </div>
+              <div>
+                <strong id="onlineMetric">—</strong>
+                <span>正常运行</span>
+              </div>
+              <div>
+                <strong id="recentTaskMetric">—</strong>
+                <span>近期任务</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="section-heading">
+            <div>
+              <span class="eyebrow">数据类别</span>
+              <h2>功能模块</h2>
+            </div>
+            <span class="section-note">各模块独立运行，可分别维护和重启。</span>
+          </div>
+          <div class="module-grid" id="moduleGrid"></div>
+
+          <section class="activity-section">
+            <div class="section-heading activity-heading">
+              <div>
+                <span class="eyebrow">任务记录</span>
+                <h2>最近任务</h2>
+              </div>
+              <button class="button ghost compact" id="refreshOverviewButton" type="button">
+                刷新任务
+              </button>
+            </div>
+            <div class="recent-task-list" id="recentTaskList">
+              <div class="activity-empty">正在读取任务记录</div>
+            </div>
+          </section>
+        </section>
+
+        <section class="module-view hidden" id="moduleView">
+          <div class="module-toolbar">
+            <div class="module-heading">
+              <span class="module-code" id="moduleCode">CAX</span>
+              <div>
+                <span class="eyebrow">数据类别</span>
+                <h1 id="moduleTitle">CAX 数据解析</h1>
+                <p id="moduleDescription"></p>
+              </div>
+            </div>
+            <div class="module-actions">
+              <span class="module-health" id="moduleHealth">
+                <span class="status-dot"></span>
+                <span>检查中</span>
+              </span>
+              <button class="button ghost compact" id="openDirectButton" type="button">
+                新窗口打开
+              </button>
+            </div>
+          </div>
+          <div class="module-frame-wrap">
+            <div class="frame-loading" id="frameLoading">
+              <span class="loading-ring"></span>
+              <strong>正在连接模块服务</strong>
+            </div>
+            <iframe
+              class="module-frame"
+              id="moduleFrame"
+              title="模块工作区"
+              allow="clipboard-read; clipboard-write"
+            ></iframe>
+          </div>
+        </section>
+
+        <section class="tasks-view hidden" id="tasksView">
+          <div class="page-heading tasks-heading">
+            <div>
+              <span class="eyebrow">任务中心</span>
+              <h1>解析任务</h1>
+              <p>查看三个模块最近的解析任务，并进入对应结果页面。</p>
+            </div>
+            <button class="button ghost compact" id="refreshTaskCenterButton" type="button">
+              刷新任务
+            </button>
+          </div>
+          <div class="task-filter-bar">
+            <label>
+              <span>业务模块</span>
+              <select id="taskModuleFilter">
+                <option value="">全部模块</option>
+              </select>
+            </label>
+            <label>
+              <span>任务状态</span>
+              <select id="taskStatusFilter">
+                <option value="">全部状态</option>
+                <option value="completed">已完成</option>
+                <option value="running">运行中</option>
+                <option value="queued">排队中</option>
+                <option value="failed">失败</option>
+                <option value="cancelled">已取消</option>
+              </select>
+            </label>
+            <span class="filter-count" id="taskFilterCount">0 项任务</span>
+          </div>
+          <div class="recent-task-list task-center-list" id="taskCenterList"></div>
+        </section>
+      </main>
+    </div>
+
+    <div class="portal-modal hidden" id="modelSettingsModal" role="dialog" aria-modal="true">
+      <section class="portal-dialog">
+        <div class="dialog-heading">
+          <div>
+            <span class="eyebrow">统一配置</span>
+            <h2>模型连接</h2>
+            <p>查看三个模块的连接状态，并用同一配置进行连接测试和同步。</p>
+          </div>
+          <button class="dialog-close" id="closeModelSettingsButton" type="button">×</button>
+        </div>
+        <div class="model-module-grid" id="modelModuleGrid"></div>
+        <div class="model-form">
+          <label>
+            <span>接口地址</span>
+            <input id="portalModelBaseUrl" autocomplete="off" />
+          </label>
+          <label>
+            <span>模型名称</span>
+            <input id="portalModelName" autocomplete="off" />
+          </label>
+          <label>
+            <span>API 密钥</span>
+            <input
+              id="portalModelApiKey"
+              type="password"
+              autocomplete="new-password"
+              placeholder="已配置时可留空"
+            />
+          </label>
+        </div>
+        <div class="model-test-results" id="modelTestResults">
+          尚未执行连接测试。
+        </div>
+        <div class="dialog-actions">
+          <button class="button ghost" id="testAllModelsButton" type="button">
+            测试全部连接
+          </button>
+          <button class="button primary" id="saveAllModelsButton" type="button">
+            测试并同步
+          </button>
+        </div>
+      </section>
+    </div>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <script src="/static/app.js?v=20261124"></script>
+  </body>
+</html>

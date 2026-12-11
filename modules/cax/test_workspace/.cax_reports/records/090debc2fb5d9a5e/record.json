@@ -1,0 +1,1210 @@
+{
+  "schema_version": "2.1",
+  "data_type": "cae",
+  "source": {
+    "primary_format": "CGNS",
+    "files": [
+      {
+        "role": "model",
+        "path": "C:\\files\\北航期间\\商飞高质量数据集\\合并版\\modules\\cax\\test_workspace\\cae\\cgns\\bump_hdf5.cgns.gz",
+        "format": "CGNS",
+        "bytes": 6414020,
+        "sha256": "222549e86af387e2a2df729cf3f5d533162b079659ff4c01a2324fc5247d614f",
+        "hash_skipped": false,
+        "hash_skip_reason": null
+      }
+    ],
+    "parser": {
+      "name": "cae_pipeline.cgns",
+      "version": "0.2"
+    },
+    "parsed_at": "2026-11-27T19:10:27+08:00",
+    "solver": "CGNS 3.21",
+    "dataset": null
+  },
+  "meta": {
+    "validation": {
+      "is_valid": true,
+      "warnings": [],
+      "errors": []
+    },
+    "provenance": {
+      "source_files": [
+        "C:\\files\\北航期间\\商飞高质量数据集\\合并版\\modules\\cax\\test_workspace\\cae\\cgns\\bump_hdf5.cgns.gz"
+      ],
+      "steps": [
+        "cgns_open",
+        "cgns_bases",
+        "cgns_zones",
+        "cgns_mesh",
+        "cgns_fields",
+        "render_views",
+        "visual_describe",
+        "schema_validate"
+      ]
+    },
+    "capabilities": {
+      "geometry": true,
+      "mesh": true,
+      "setup": true,
+      "results": true,
+      "render": true,
+      "vision": true
+    },
+    "tags": [
+      "cgns",
+      "hdf5",
+      "cfd"
+    ],
+    "domain": "commercial_aircraft",
+    "classification": {
+      "taxonomy_version": "cax-classification/1.0",
+      "facets": [
+        {
+          "key": "schema.version",
+          "label_zh": "Schema 版本",
+          "layer": "metadata",
+          "category": "technical",
+          "subcategory": null,
+          "origin": "declared",
+          "value_type": "string",
+          "json_pointer": "/schema_version",
+          "unit": null,
+          "confidence": null,
+          "item_count": null
+        },
+        {
+          "key": "resource.data_type",
+          "label_zh": "资源数据类型",
+          "layer": "metadata",
+          "category": "identity",
+          "subcategory": null,
+          "origin": "declared",
+          "value_type": "string",
+          "json_pointer": "/data_type",
+          "unit": null,
+          "confidence": null,
+          "item_count": null
+        },
+        {
+          "key": "source.format",
+          "label_zh": "主输入格式",
+          "layer": "metadata",
+          "category": "source_file",
+          "subcategory": null,
+          "origin": "declared",
+          "value_type": "string",
+          "json_pointer": "/source/primary_format",
+          "unit": null,
+          "confidence": null,
+          "item_count": null
+        },
+        {
+          "key": "source.parser",
+          "label_zh": "解析器",
+          "layer": "metadata",
+          "category": "technical",
+          "subcategory": null,
+          "origin": "declared",
+          "value_type": "table",
+          "json_pointer": "/source/parser",
+          "unit": null,
+          "confidence": null,
+          "item_count": 2
+        },
+        {
+          "key": "source.parsed_at",
+          "label_zh": "解析时间",
+          "layer": "metadata",
+          "category": "lineage",
+          "subcategory": null,
+          "origin": "observed",
+          "value_type": "string",
+          "json_pointer": "/source/parsed_at",
+          "unit": null,
+          "confidence": null,
+          "item_count": null
+        },
+        {
+          "key": "source.solver",
+          "label_zh": "求解器",
+          "layer": "metadata",
+          "category": "technical",
+          "subcategory": null,
+          "origin": "declared",
+          "value_type": "string",
+          "json_pointer": "/source/solver",
+          "unit": null,
+          "confidence": null,
+          "item_count": null
+        },
+        {
+          "key": "source.file.0.path",
+          "label_zh": "model 来源路径",
+          "layer": "metadata",
+          "category": "source_file",
+          "subcategory": null,
+          "origin": "declared",
+          "value_type": "string",
+          "json_pointer": "/source/files/0/path",
+          "unit": null,
+          "confidence": null,
+          "item_count": null
+        },
+        {
+          "key": "source.file.0.format",
+          "label_zh": "model 来源格式",
+          "layer": "metadata",
+          "category": "source_file",
+          "subcategory": null,
+          "origin": "declared",
+          "value_type": "string",
+          "json_pointer": "/source/files/0/format",
+          "unit": null,
+          "confidence": null,
+          "item_count": null
+        },
+        {
+          "key": "source.file.0.bytes",
+          "label_zh": "model 来源大小",
+          "layer": "metadata",
+          "category": "source_file",
+          "subcategory": null,
+          "origin": "observed",
+          "value_type": "scalar",
+          "json_pointer": "/source/files/0/bytes",
+          "unit": "byte",
+          "confidence": null,
+          "item_count": null
+        },
+        {
+          "key": "source.file.0.sha256",
+          "label_zh": "model 文件哈希",
+          "layer": "metadata",
+          "category": "source_file",
+          "subcategory": null,
+          "origin": "observed",
+          "value_type": "string",
+          "json_pointer": "/source/files/0/sha256",
+          "unit": null,
+          "confidence": null,
+          "item_count": null
+        },
+        {
+          "key": "meta.validation",
+          "label_zh": "校验结果",
+          "layer": "metadata",
+          "category": "quality",
+          "subcategory": null,
+          "origin": "observed",
+          "value_type": "table",
+          "json_pointer": "/meta/validation",
+          "unit": null,
+          "confidence": null,
+          "item_count": 3
+        },
+        {
+          "key": "meta.provenance",
+          "label_zh": "处理溯源",
+          "layer": "metadata",
+          "category": "lineage",
+          "subcategory": null,
+          "origin": "observed",
+          "value_type": "table",
+          "json_pointer": "/meta/provenance",
+          "unit": null,
+          "confidence": null,
+          "item_count": 2
+        },
+        {
+          "key": "meta.capabilities",
+          "label_zh": "数据能力",
+          "layer": "metadata",
+          "category": "capability",
+          "subcategory": null,
+          "origin": "declared",
+          "value_type": "table",
+          "json_pointer": "/meta/capabilities",
+          "unit": null,
+          "confidence": null,
+          "item_count": 6
+        },
+        {
+          "key": "meta.tags",
+          "label_zh": "业务标签",
+          "layer": "metadata",
+          "category": "identity",
+          "subcategory": null,
+          "origin": "declared",
+          "value_type": "array",
+          "json_pointer": "/meta/tags",
+          "unit": null,
+          "confidence": null,
+          "item_count": 3
+        },
+        {
+          "key": "meta.domain",
+          "label_zh": "业务领域",
+          "layer": "metadata",
+          "category": "identity",
+          "subcategory": null,
+          "origin": "declared",
+          "value_type": "string",
+          "json_pointer": "/meta/domain",
+          "unit": null,
+          "confidence": null,
+          "item_count": null
+        },
+        {
+          "key": "cae.physics",
+          "label_zh": "物理类型",
+          "layer": "data",
+          "category": "simulation_method",
+          "subcategory": null,
+          "origin": "declared",
+          "value_type": "string",
+          "json_pointer": "/content/analysis/physics",
+          "unit": null,
+          "confidence": null,
+          "item_count": null
+        },
+        {
+          "key": "cae.models",
+          "label_zh": "仿真模型",
+          "layer": "data",
+          "category": "simulation_method",
+          "subcategory": null,
+          "origin": "declared",
+          "value_type": "table",
+          "json_pointer": "/content/analysis/models",
+          "unit": null,
+          "confidence": null,
+          "item_count": 0
+        },
+        {
+          "key": "cae.time",
+          "label_zh": "时间模型",
+          "layer": "data",
+          "category": "simulation_method",
+          "subcategory": null,
+          "origin": "declared",
+          "value_type": "table",
+          "json_pointer": "/content/analysis/time",
+          "unit": null,
+          "confidence": null,
+          "item_count": 0
+        },
+        {
+          "key": "cae.solver",
+          "label_zh": "求解器版本",
+          "layer": "metadata",
+          "category": "technical",
+          "subcategory": null,
+          "origin": "declared",
+          "value_type": "string",
+          "json_pointer": "/content/analysis/solver",
+          "unit": null,
+          "confidence": null,
+          "item_count": null
+        },
+        {
+          "key": "cae.units",
+          "label_zh": "单位制",
+          "layer": "metadata",
+          "category": "technical",
+          "subcategory": null,
+          "origin": "declared",
+          "value_type": "table",
+          "json_pointer": "/content/analysis/units",
+          "unit": null,
+          "confidence": null,
+          "item_count": 0
+        },
+        {
+          "key": "cae.phases",
+          "label_zh": "相与介质",
+          "layer": "data",
+          "category": "material",
+          "subcategory": null,
+          "origin": "declared",
+          "value_type": "array",
+          "json_pointer": "/content/analysis/phases",
+          "unit": null,
+          "confidence": null,
+          "item_count": 0
+        },
+        {
+          "key": "cae.operating_conditions",
+          "label_zh": "运行工况",
+          "layer": "data",
+          "category": "boundary_condition",
+          "subcategory": null,
+          "origin": "declared",
+          "value_type": "table",
+          "json_pointer": "/content/analysis/operating_conditions",
+          "unit": null,
+          "confidence": null,
+          "item_count": 0
+        },
+        {
+          "key": "cae.mesh",
+          "label_zh": "网格摘要",
+          "layer": "data",
+          "category": "mesh",
+          "subcategory": null,
+          "origin": "computed",
+          "value_type": "table",
+          "json_pointer": "/content/mesh",
+          "unit": null,
+          "confidence": null,
+          "item_count": 11
+        },
+        {
+          "key": "cae.mesh.bbox",
+          "label_zh": "计算域包围盒",
+          "layer": "data",
+          "category": "geometry",
+          "subcategory": "dimensions",
+          "origin": "computed",
+          "value_type": "table",
+          "json_pointer": "/content/mesh/bbox",
+          "unit": null,
+          "confidence": null,
+          "item_count": 6
+        },
+        {
+          "key": "cae.mesh.extent",
+          "label_zh": "计算域尺寸",
+          "layer": "data",
+          "category": "geometry",
+          "subcategory": "dimensions",
+          "origin": "computed",
+          "value_type": "table",
+          "json_pointer": "/content/mesh/extent",
+          "unit": null,
+          "confidence": null,
+          "item_count": 3
+        },
+        {
+          "key": "cae.setup.boundary_conditions",
+          "label_zh": "边界条件",
+          "layer": "data",
+          "category": "boundary_condition",
+          "subcategory": null,
+          "origin": "declared",
+          "value_type": "array",
+          "json_pointer": "/content/setup/boundary_conditions",
+          "unit": null,
+          "confidence": null,
+          "item_count": 6
+        },
+        {
+          "key": "cae.setup.units",
+          "label_zh": "设置单位",
+          "layer": "metadata",
+          "category": "technical",
+          "subcategory": null,
+          "origin": "declared",
+          "value_type": "table",
+          "json_pointer": "/content/setup/units",
+          "unit": null,
+          "confidence": null,
+          "item_count": 0
+        },
+        {
+          "key": "cae.field_catalog",
+          "label_zh": "结果场目录",
+          "layer": "data",
+          "category": "result",
+          "subcategory": null,
+          "origin": "extracted",
+          "value_type": "table",
+          "json_pointer": "/content/field_catalog",
+          "unit": null,
+          "confidence": null,
+          "item_count": 1
+        },
+        {
+          "key": "cae.results",
+          "label_zh": "结果场统计",
+          "layer": "data",
+          "category": "result",
+          "subcategory": null,
+          "origin": "extracted",
+          "value_type": "array",
+          "json_pointer": "/content/results",
+          "unit": null,
+          "confidence": null,
+          "item_count": 9
+        },
+        {
+          "key": "cae.zone_results",
+          "label_zh": "分区结果",
+          "layer": "data",
+          "category": "result",
+          "subcategory": null,
+          "origin": "extracted",
+          "value_type": "array",
+          "json_pointer": "/content/zone_results",
+          "unit": null,
+          "confidence": null,
+          "item_count": 0
+        },
+        {
+          "key": "cae.derived",
+          "label_zh": "派生工程指标",
+          "layer": "data",
+          "category": "derived_metric",
+          "subcategory": null,
+          "origin": "derived",
+          "value_type": "table",
+          "json_pointer": "/content/derived",
+          "unit": null,
+          "confidence": null,
+          "item_count": 2
+        },
+        {
+          "key": "cae.rendered_views",
+          "label_zh": "仿真渲染资源",
+          "layer": "data",
+          "category": "asset",
+          "subcategory": null,
+          "origin": "computed",
+          "value_type": "array",
+          "json_pointer": "/content/rendered_views",
+          "unit": null,
+          "confidence": null,
+          "item_count": 3
+        },
+        {
+          "key": "visual.profile",
+          "label_zh": "视觉画像",
+          "layer": "data",
+          "category": "visual_semantic",
+          "subcategory": null,
+          "origin": "inferred",
+          "value_type": "table",
+          "json_pointer": "/content/visual/profile",
+          "unit": null,
+          "confidence": 0.78,
+          "item_count": 11
+        },
+        {
+          "key": "visual.summary",
+          "label_zh": "视觉摘要",
+          "layer": "data",
+          "category": "visual_semantic",
+          "subcategory": null,
+          "origin": "inferred",
+          "value_type": "string",
+          "json_pointer": "/content/visual/summary",
+          "unit": null,
+          "confidence": null,
+          "item_count": null
+        },
+        {
+          "key": "visual.model",
+          "label_zh": "视觉模型",
+          "layer": "metadata",
+          "category": "technical",
+          "subcategory": null,
+          "origin": "observed",
+          "value_type": "string",
+          "json_pointer": "/content/visual/model",
+          "unit": null,
+          "confidence": null,
+          "item_count": null
+        },
+        {
+          "key": "visual.provider",
+          "label_zh": "视觉服务提供方",
+          "layer": "metadata",
+          "category": "technical",
+          "subcategory": null,
+          "origin": "observed",
+          "value_type": "string",
+          "json_pointer": "/content/visual/provider",
+          "unit": null,
+          "confidence": null,
+          "item_count": null
+        },
+        {
+          "key": "visual.analyzed_at",
+          "label_zh": "视觉分析时间",
+          "layer": "metadata",
+          "category": "lineage",
+          "subcategory": null,
+          "origin": "observed",
+          "value_type": "string",
+          "json_pointer": "/content/visual/analyzed_at",
+          "unit": null,
+          "confidence": null,
+          "item_count": null
+        }
+      ],
+      "summary": [
+        {
+          "layer": "data",
+          "category": "geometry",
+          "label_zh": "几何度量",
+          "field_count": 2
+        },
+        {
+          "layer": "data",
+          "category": "simulation_method",
+          "label_zh": "仿真方法",
+          "field_count": 3
+        },
+        {
+          "layer": "data",
+          "category": "material",
+          "label_zh": "材料与介质",
+          "field_count": 1
+        },
+        {
+          "layer": "data",
+          "category": "boundary_condition",
+          "label_zh": "边界与工况",
+          "field_count": 2
+        },
+        {
+          "layer": "data",
+          "category": "mesh",
+          "label_zh": "网格与离散",
+          "field_count": 1
+        },
+        {
+          "layer": "data",
+          "category": "result",
+          "label_zh": "仿真结果",
+          "field_count": 3
+        },
+        {
+          "layer": "data",
+          "category": "derived_metric",
+          "label_zh": "派生工程指标",
+          "field_count": 1
+        },
+        {
+          "layer": "data",
+          "category": "visual_semantic",
+          "label_zh": "视觉语义",
+          "field_count": 2
+        },
+        {
+          "layer": "data",
+          "category": "asset",
+          "label_zh": "派生资源",
+          "field_count": 1
+        },
+        {
+          "layer": "metadata",
+          "category": "identity",
+          "label_zh": "资源身份",
+          "field_count": 3
+        },
+        {
+          "layer": "metadata",
+          "category": "source_file",
+          "label_zh": "来源文件",
+          "field_count": 5
+        },
+        {
+          "layer": "metadata",
+          "category": "technical",
+          "label_zh": "技术信息",
+          "field_count": 8
+        },
+        {
+          "layer": "metadata",
+          "category": "lineage",
+          "label_zh": "处理链路",
+          "field_count": 3
+        },
+        {
+          "layer": "metadata",
+          "category": "quality",
+          "label_zh": "质量信息",
+          "field_count": 1
+        },
+        {
+          "layer": "metadata",
+          "category": "capability",
+          "label_zh": "能力声明",
+          "field_count": 1
+        }
+      ]
+    }
+  },
+  "content": {
+    "analysis": {
+      "physics": "fluid_flow",
+      "solver": "CGNS 3.21",
+      "models": {},
+      "phases": [],
+      "time": {},
+      "units": {},
+      "operating_conditions": {}
+    },
+    "mesh": {
+      "dimension": 3,
+      "nodes": 36562,
+      "faces": 0,
+      "cells": 18000,
+      "boundary_faces": 0,
+      "interior_faces": 0,
+      "bbox": {
+        "xmin": -3.198855,
+        "ymin": -0.03545155047023854,
+        "zmin": 0.3749857211490577,
+        "xmax": 4.429148,
+        "ymax": 0.03545155047023854,
+        "zmax": 4.062345312448125
+      },
+      "extent": {
+        "x": 7.628003,
+        "y": 0.07090310094047708,
+        "z": 3.6873595912990673
+      },
+      "cell_types": {
+        "STRUCTURED": 18000
+      },
+      "zones": {
+        "Zone   1": {
+          "name": "Zone   1",
+          "type": "Structured",
+          "vertex_sizes": [
+            2,
+            181,
+            101
+          ],
+          "cell_sizes": [
+            1,
+            180,
+            100
+          ],
+          "nodes": 36562,
+          "cells": 18000,
+          "surface_elements": 0,
+          "elements": []
+        }
+      },
+      "quality": {
+        "storage": "HDF5",
+        "faces_estimated": true
+      }
+    },
+    "setup": {
+      "boundary_conditions": [
+        {
+          "name": "Ilo_Seg   1",
+          "type": "UserDefined",
+          "point_range": [
+            [
+              1,
+              1,
+              1
+            ],
+            [
+              1,
+              181,
+              101
+            ]
+          ],
+          "location": null,
+          "zone": "Zone   1"
+        },
+        {
+          "name": "Ihi_Seg   1",
+          "type": "UserDefined",
+          "point_range": [
+            [
+              2,
+              1,
+              1
+            ],
+            [
+              2,
+              181,
+              101
+            ]
+          ],
+          "location": null,
+          "zone": "Zone   1"
+        },
+        {
+          "name": "Jlo_Seg   1",
+          "type": "BCFarfield",
+          "point_range": [
+            [
+              1,
+              1,
+              1
+            ],
+            [
+              2,
+              1,
+              101
+            ]
+          ],
+          "location": null,
+          "zone": "Zone   1"
+        },
+        {
+          "name": "Jhi_Seg   1",
+          "type": "BCFarfield",
+          "point_range": [
+            [
+              1,
+              181,
+              1
+            ],
+            [
+              2,
+              181,
+              101
+            ]
+          ],
+          "location": null,
+          "zone": "Zone   1"
+        },
+        {
+          "name": "Klo_Seg   1",
+          "type": "BCWallViscousHeatFlux",
+          "point_range": [
+            [
+              1,
+              1,
+              1
+            ],
+            [
+              2,
+              181,
+              1
+            ]
+          ],
+          "location": null,
+          "zone": "Zone   1"
+        },
+        {
+          "name": "Khi_Seg   1",
+          "type": "BCFarfield",
+          "point_range": [
+            [
+              1,
+              1,
+              101
+            ],
+            [
+              2,
+              181,
+              101
+            ]
+          ],
+          "location": null,
+          "zone": "Zone   1"
+        }
+      ],
+      "units": {}
+    },
+    "field_catalog": {
+      "fields": [
+        {
+          "name": "Density",
+          "zone": "Zone   1",
+          "location": "CellCenter",
+          "count": 55692
+        },
+        {
+          "name": "MomentumX",
+          "zone": "Zone   1",
+          "location": "CellCenter",
+          "count": 55692
+        },
+        {
+          "name": "MomentumY",
+          "zone": "Zone   1",
+          "location": "CellCenter",
+          "count": 55692
+        },
+        {
+          "name": "MomentumZ",
+          "zone": "Zone   1",
+          "location": "CellCenter",
+          "count": 55692
+        },
+        {
+          "name": "EnergyStagnationDensity",
+          "zone": "Zone   1",
+          "location": "CellCenter",
+          "count": 55692
+        },
+        {
+          "name": "ViscosityEddy",
+          "zone": "Zone   1",
+          "location": "CellCenter",
+          "count": 55692
+        },
+        {
+          "name": "TurbulentDistance",
+          "zone": "Zone   1",
+          "location": "CellCenter",
+          "count": 55692
+        },
+        {
+          "name": "TurbulentDissipationRate",
+          "zone": "Zone   1",
+          "location": "CellCenter",
+          "count": 55692
+        },
+        {
+          "name": "TurbulentEnergyKinetic",
+          "zone": "Zone   1",
+          "location": "CellCenter",
+          "count": 55692
+        }
+      ]
+    },
+    "results": [
+      {
+        "field": "Density",
+        "semantic": "Density",
+        "zone": "Zone   1",
+        "unit": null,
+        "note": null,
+        "phase": 0,
+        "location": "CellCenter",
+        "coverage": 1.0,
+        "defined_values": null,
+        "undefined_values": null,
+        "sections": [],
+        "components": null,
+        "component_count": null,
+        "stats": {
+          "count": 55692,
+          "min": 0.43879671324614655,
+          "max": 1.751238738715695,
+          "mean": 0.9157289077835243,
+          "std": 0.10827688107871447,
+          "p1": 0.5813558541085443,
+          "p25": 0.865335448500759,
+          "p50": 0.9460423209013766,
+          "p75": 0.9987481770006337,
+          "p99": 1.067834747625913
+        }
+      },
+      {
+        "field": "MomentumX",
+        "semantic": "MomentumX",
+        "zone": "Zone   1",
+        "unit": null,
+        "note": null,
+        "phase": 0,
+        "location": "CellCenter",
+        "coverage": 1.0,
+        "defined_values": null,
+        "undefined_values": null,
+        "sections": [],
+        "components": null,
+        "component_count": null,
+        "stats": {
+          "count": 55692,
+          "min": -0.09367515399027801,
+          "max": 0.8876739328367451,
+          "mean": 0.5863731585913422,
+          "std": 0.3338996534137059,
+          "p1": -0.07292148487572142,
+          "p25": 0.34852512534850555,
+          "p50": 0.7380576637961946,
+          "p75": 0.8743554621113991,
+          "p99": 0.8862661043210287
+        }
+      },
+      {
+        "field": "MomentumY",
+        "semantic": "MomentumY",
+        "zone": "Zone   1",
+        "unit": null,
+        "note": null,
+        "phase": 0,
+        "location": "CellCenter",
+        "coverage": 1.0,
+        "defined_values": null,
+        "undefined_values": null,
+        "sections": [],
+        "components": null,
+        "component_count": null,
+        "stats": {
+          "count": 55692,
+          "min": -0.003003623172598546,
+          "max": 0.003003623082209586,
+          "mean": 5.198650327705695e-11,
+          "std": 0.00047907229050094186,
+          "p1": -0.0016293314910282516,
+          "p25": -1.0584109971358806e-05,
+          "p50": 0.0,
+          "p75": 1.0583739856303267e-05,
+          "p99": 0.001629330849822448
+        }
+      },
+      {
+        "field": "MomentumZ",
+        "semantic": "MomentumZ",
+        "zone": "Zone   1",
+        "unit": null,
+        "note": null,
+        "phase": 0,
+        "location": "CellCenter",
+        "coverage": 1.0,
+        "defined_values": null,
+        "undefined_values": null,
+        "sections": [],
+        "components": null,
+        "component_count": null,
+        "stats": {
+          "count": 55692,
+          "min": -0.083370076830904,
+          "max": 0.17210306386043836,
+          "mean": -0.0009045352788799823,
+          "std": 0.033612280990059855,
+          "p1": -0.07558106323725815,
+          "p25": -0.007988847325205335,
+          "p50": -0.00016650886346013965,
+          "p75": 0.002086810789950622,
+          "p99": 0.13782309792151334
+        }
+      },
+      {
+        "field": "EnergyStagnationDensity",
+        "semantic": "EnergyStagnationDensity",
+        "zone": "Zone   1",
+        "unit": null,
+        "note": null,
+        "phase": 0,
+        "location": "CellCenter",
+        "coverage": 1.0,
+        "defined_values": null,
+        "undefined_values": null,
+        "sections": [],
+        "components": null,
+        "component_count": null,
+        "stats": {
+          "count": 55692,
+          "min": 0.8139386608395105,
+          "max": 3.982539754517295,
+          "mean": 1.9518929767995747,
+          "std": 0.24657484428771897,
+          "p1": 1.2187833765438718,
+          "p25": 1.8021706424373913,
+          "p50": 1.9976102772304405,
+          "p75": 2.16425024538339,
+          "p99": 2.283178969869576
+        }
+      },
+      {
+        "field": "ViscosityEddy",
+        "semantic": "ViscosityEddy",
+        "zone": "Zone   1",
+        "unit": null,
+        "note": null,
+        "phase": 0,
+        "location": "CellCenter",
+        "coverage": 1.0,
+        "defined_values": null,
+        "undefined_values": null,
+        "sections": [],
+        "components": null,
+        "component_count": null,
+        "stats": {
+          "count": 55692,
+          "min": 0.0,
+          "max": 0.0006278795424402917,
+          "mean": 5.780524202672276e-05,
+          "std": 0.00011831268001219067,
+          "p1": 6.060998426128767e-14,
+          "p25": 2.781013680557863e-09,
+          "p50": 3.129353666580061e-06,
+          "p75": 5.5019915014871214e-05,
+          "p99": 0.0005433787006129038
+        }
+      },
+      {
+        "field": "TurbulentDistance",
+        "semantic": "TurbulentDistance",
+        "zone": "Zone   1",
+        "unit": null,
+        "note": null,
+        "phase": 0,
+        "location": "CellCenter",
+        "coverage": 1.0,
+        "defined_values": null,
+        "undefined_values": null,
+        "sections": [],
+        "components": null,
+        "component_count": null,
+        "stats": {
+          "count": 55692,
+          "min": 9.408281937897554e-06,
+          "max": 3.5144130000000002,
+          "mean": 0.3956840886298615,
+          "std": 0.7874272253617381,
+          "p1": 1.0000000000007975e-05,
+          "p25": 0.0019699976666296697,
+          "p50": 0.025721227146215962,
+          "p75": 0.3292565149223903,
+          "p99": 3.4551700234333396
+        }
+      },
+      {
+        "field": "TurbulentDissipationRate",
+        "semantic": "TurbulentDissipationRate",
+        "zone": "Zone   1",
+        "unit": null,
+        "note": null,
+        "phase": 0,
+        "location": "CellCenter",
+        "coverage": 1.0,
+        "defined_values": null,
+        "undefined_values": null,
+        "sections": [],
+        "components": null,
+        "component_count": null,
+        "stats": {
+          "count": 55692,
+          "min": 0.9612679665197492,
+          "max": 11318089.949096816,
+          "mean": 74198.62797296321,
+          "std": 719812.4341083592,
+          "p1": 1.0157814566220607,
+          "p25": 1.4975800608809984,
+          "p50": 16.307591545302408,
+          "p75": 131.83738767081024,
+          "p99": 490671.6934833358
+        }
+      },
+      {
+        "field": "TurbulentEnergyKinetic",
+        "semantic": "TurbulentEnergyKinetic",
+        "zone": "Zone   1",
+        "unit": null,
+        "note": null,
+        "phase": 0,
+        "location": "CellCenter",
+        "coverage": 1.0,
+        "defined_values": null,
+        "undefined_values": null,
+        "sections": [],
+        "components": null,
+        "component_count": null,
+        "stats": {
+          "count": 55692,
+          "min": -1.9603163335447163e-06,
+          "max": 0.02448700958448817,
+          "mean": 0.002583014304377268,
+          "std": 0.004177525534489527,
+          "p1": 2.577674689671456e-09,
+          "p25": 4.499493688753229e-09,
+          "p50": 0.0008567051288472203,
+          "p75": 0.003060734089951293,
+          "p99": 0.020651586330437004
+        }
+      }
+    ],
+    "zone_results": [],
+    "derived": {
+      "zone_count": 1,
+      "base_count": 1
+    },
+    "rendered_views": [
+      {
+        "view": "iso",
+        "path": "viz/bump_hdf5_iso.png",
+        "mime_type": "image/png",
+        "bytes": 166235,
+        "sha256": "005cdec3c54e532289832195d881cb7421a2f5390785a397dd4686b168b49157",
+        "width": 832,
+        "height": 624,
+        "error": null
+      },
+      {
+        "view": "front",
+        "path": "viz/bump_hdf5_front.png",
+        "mime_type": "image/png",
+        "bytes": 66997,
+        "sha256": "d1a34e45a5c477a68127b379bf22de1f71186c9adb327525182bb4d4511cff51",
+        "width": 832,
+        "height": 624,
+        "error": null
+      },
+      {
+        "view": "top",
+        "path": "viz/bump_hdf5_top.png",
+        "mime_type": "image/png",
+        "bytes": 16804,
+        "sha256": "0c3200424a456b30dc4bfc7c036affc1d71781dea784a6fdc57c38ea2e81ff83",
+        "width": 832,
+        "height": 624,
+        "error": null
+      }
+    ],
+    "visual": {
+      "kind": "vlm",
+      "summary": "CAE 视觉判断：凸起通道流场等值云图；主要特征：规则正交网格、底部有局部凸起、竖直方向分层着色、等值云图配色、侧视呈竖直壁面",
+      "model": "deepseek-flash",
+      "provider": "deepseek",
+      "analyzed_at": "2026-11-27T19:10:27+08:00",
+      "profile": {
+        "primary_class": "flow_field",
+        "display_name_zh": "凸起通道流场等值云图",
+        "aliases_zh": [
+          "凸包流动仿真云图",
+          "通道流动网格云图",
+          "流体速度/压力云图"
+        ],
+        "aliases_en": [
+          "bump flow field contour",
+          "channel flow field",
+          "structured mesh contour"
+        ],
+        "shape_traits": [
+          "规则正交网格",
+          "底部有局部凸起",
+          "竖直方向分层着色",
+          "等值云图配色",
+          "侧视呈竖直壁面"
+        ],
+        "functional_guess": "展示流体流过带凸起壁面通道时的流场分布（速度或压力），用于验证网格与物理量渲染",
+        "confidence": 0.78,
+        "evidence": [
+          "iso 视角显示规则正交网格构成的竖直薄片状区域，底部沿展向有局部抬升/凸起",
+          "front 视角显示底部网格在中间位置向上隆起，颜色在底部至顶部由深紫到黄色渐变，对应流场量随高度变化",
+          "top 视角仅呈一条线，说明几何在俯视方向为薄片/平面通道结构",
+          "附带色标范围约 0.5–4.0，符合流体场量等值渲染常见形式"
+        ],
+        "search_text_zh": "凸起流场 等值云图 网格 通道流动 仿真",
+        "search_text_en": "bump flow field contour structured mesh channel flow simulation",
+        "objects": [
+          {
+            "name_zh": "凸起通道流场区域",
+            "name_en": "bump channel flow domain",
+            "count": 1,
+            "confidence": 0.8
+          },
+          {
+            "name_zh": "结构化网格",
+            "name_en": "structured mesh",
+            "count": 1,
+            "confidence": 0.85
+          },
+          {
+            "name_zh": "色标",
+            "name_en": "color bar",
+            "count": 1,
+            "confidence": 0.9
+          }
+        ]
+      },
+      "error": null
+    }
+  }
+}

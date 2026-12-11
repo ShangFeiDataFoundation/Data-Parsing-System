@@ -1,0 +1,14 @@
+fastapi>=0.115
+uvicorn[standard]>=0.34
+python-multipart>=0.0.20
+pydantic>=2.10
+pydantic-settings>=2.7
+httpx>=0.28
+sqlglot>=25
+pandas>=2.2
+numpy>=1.26
+pyarrow>=18
+openpyxl>=3.1
+
+# Database drivers are optional and only required for the matching source type.
+# PyMySQL, psycopg, pymssql and oracledb can be installed on demand.

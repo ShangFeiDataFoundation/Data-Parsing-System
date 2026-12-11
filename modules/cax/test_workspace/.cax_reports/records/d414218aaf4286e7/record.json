@@ -1,0 +1,249 @@
+{
+  "schema_version": "2.0",
+  "data_type": "cad",
+  "source": {
+    "primary_format": "STEP",
+    "files": [
+      {
+        "role": "model",
+        "path": "C:\\files\\北航期间\\CAX数据解析\\test_workspace\\cad\\sample_box_hole.stp",
+        "format": "STEP",
+        "bytes": 19041,
+        "sha256": "31033439c7df2499b9c532a0cb9777b0fd82013e2f49aab9f9169b28ff46fe21",
+        "hash_skipped": false,
+        "hash_skip_reason": null
+      }
+    ],
+    "parser": {
+      "name": "cad_pipeline",
+      "version": "0.4 (OCP; STEP+IGES)"
+    },
+    "parsed_at": "2026-10-30T13:41:45+08:00",
+    "solver": null,
+    "dataset": null
+  },
+  "meta": {
+    "validation": {
+      "is_valid": true,
+      "warnings": [],
+      "errors": []
+    },
+    "provenance": {
+      "source_files": [
+        "C:\\files\\北航期间\\CAX数据解析\\test_workspace\\cad\\sample_box_hole.stp"
+      ],
+      "steps": [
+        "read_step",
+        "extract_geometry",
+        "recognize_features",
+        "extract_assembly",
+        "render_views",
+        "visual_describe",
+        "schema_validate"
+      ]
+    },
+    "capabilities": {
+      "geometry": true,
+      "mesh": false,
+      "setup": false,
+      "results": false,
+      "render": true,
+      "vision": true
+    },
+    "tags": [
+      "step"
+    ],
+    "domain": "commercial_aircraft"
+  },
+  "content": {
+    "product": {
+      "name": "Open CASCADE Shape Model",
+      "author": null,
+      "units": "MILLIMETRE",
+      "schema": "AUTOMOTIVE_DESIGN { 1 0 10303 214 1 1 1 1 }",
+      "standard": "ISO-10303-21"
+    },
+    "parts": [
+      {
+        "id": "cad",
+        "name": "Open CASCADE Shape Model",
+        "bbox": {
+          "xmin": -1e-07,
+          "ymin": -1e-07,
+          "zmin": -1e-07,
+          "xmax": 100.0000001,
+          "ymax": 60.0000001,
+          "zmax": 20.0000001
+        },
+        "mass_props": {
+          "volume": 107936.28421021477,
+          "surface_area": 21013.805087786903
+        },
+        "is_closed": true,
+        "topology": {
+          "solids": 1,
+          "shells": 1,
+          "faces": 7,
+          "edges": 30,
+          "vertices": 60
+        },
+        "face_types": [
+          {
+            "type": "PLANE",
+            "count": 6
+          },
+          {
+            "type": "CYLINDER",
+            "count": 1
+          }
+        ],
+        "features": [
+          {
+            "id": "F0000",
+            "type": "cylindrical",
+            "confidence": 0.7,
+            "params": {
+              "subtype": "hole",
+              "radius": 8.0,
+              "axis": [
+                0.0,
+                1.0,
+                0.0
+              ],
+              "location": [
+                50.0,
+                0.0,
+                10.0
+              ],
+              "depth": 60.0
+            },
+            "face_count": 1
+          }
+        ]
+      }
+    ],
+    "assembly": {
+      "instances": [
+        {
+          "id": "I1",
+          "name": "cad",
+          "ref": "cad",
+          "placement": [
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "children": []
+        }
+      ]
+    },
+    "rendered_views": [
+      {
+        "view": "iso",
+        "path": "renders/sample_box_hole_iso.png",
+        "mime_type": "image/png",
+        "bytes": 62653,
+        "sha256": "f14eb6126ff31d4ac106b2954f11b0f422f61768ee02c9b6587c96c39f48c214",
+        "width": 900,
+        "height": 700,
+        "error": null
+      },
+      {
+        "view": "front",
+        "path": "renders/sample_box_hole_front.png",
+        "mime_type": "image/png",
+        "bytes": 20128,
+        "sha256": "8fbf2ca1fe02cad3ac29352bf757e56fca379994f0911db56bad4491b0f81723",
+        "width": 900,
+        "height": 700,
+        "error": null
+      },
+      {
+        "view": "top",
+        "path": "renders/sample_box_hole_top.png",
+        "mime_type": "image/png",
+        "bytes": 7919,
+        "sha256": "3e775e908d688d95069c67c07ef807de5cd6c04efb287d5eb34fe2e9729191bf",
+        "width": 900,
+        "height": 700,
+        "error": null
+      },
+      {
+        "view": "right",
+        "path": "renders/sample_box_hole_right.png",
+        "mime_type": "image/png",
+        "bytes": 34587,
+        "sha256": "0fd6b1b78c7473a44aa93e801f59648f5891acd0ffd8d030243aabeaa8176a49",
+        "width": 900,
+        "height": 700,
+        "error": null
+      }
+    ],
+    "visual": {
+      "kind": "vlm",
+      "summary": "CAD 视觉判断：带斜面的矩形支架；主要特征：矩形块体、顶面斜切、侧面斜边、中心通孔、顶面对角线特征边",
+      "model": "deepseek-flash",
+      "provider": "deepseek",
+      "analyzed_at": "2026-10-30T13:41:45+08:00",
+      "profile": {
+        "primary_class": "bracket",
+        "display_name_zh": "带斜面的矩形支架",
+        "aliases_zh": [
+          "斜切支架",
+          "带孔支架",
+          "楔形支架"
+        ],
+        "aliases_en": [
+          "beveled bracket",
+          "angled bracket",
+          "wedge bracket"
+        ],
+        "shape_traits": [
+          "矩形块体",
+          "顶面斜切",
+          "侧面斜边",
+          "中心通孔",
+          "顶面对角线特征边"
+        ],
+        "functional_guess": "用于支撑或连接，中心孔可穿过轴或紧固件，斜面用于避开干涉或导向",
+        "confidence": 0.42,
+        "evidence": [
+          "top 视图显示矩形外轮廓及一条对角线",
+          "right 视图显示矩形侧面内有一个圆形通孔",
+          "iso 视图显示块体顶面被斜面切割，侧壁有倾斜面",
+          "front 视图仅见窄条侧边，说明主体为长度方向的块状"
+        ],
+        "search_text_zh": "带斜面矩形支架 中心通孔 斜切块体",
+        "search_text_en": "beveled rectangular bracket with center hole angled block",
+        "objects": [
+          {
+            "name_zh": "斜面矩形块体",
+            "name_en": "beveled rectangular block",
+            "count": 1,
+            "confidence": 0.7
+          },
+          {
+            "name_zh": "中心通孔",
+            "name_en": "center through hole",
+            "count": 1,
+            "confidence": 0.6
+          }
+        ]
+      },
+      "error": null
+    }
+  }
+}

@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "document-and-text-data-resource-construction-system"
+version = "0.1.0"
+description = "Document and Text Data Resource Construction System"
+requires-python = ">=3.10"
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+document_and_text_data_resource_construction_system = ["static/*.js", "static/*.txt"]
+
+[project.scripts]
+document-and-text-data-resource-construction-system = "document_and_text_data_resource_construction_system.cli:main"

@@ -1,0 +1,3107 @@
+{
+  "schema_version": "2.0",
+  "data_type": "cae",
+  "source": {
+    "primary_format": "FLUENT_CFF",
+    "files": [
+      {
+        "role": "case",
+        "path": "C:\\files\\北航期间\\CAX数据解析\\test_workspace\\cae\\fluent_cff\\init_k86S01.cas.h5",
+        "format": "FLUENT_CFF",
+        "bytes": 40474148,
+        "sha256": "9774ef17326dfc6ddbcfaa3913e4a908d857d18f7883bb043c02281fd25b238d",
+        "hash_skipped": false,
+        "hash_skip_reason": null
+      },
+      {
+        "role": "data",
+        "path": "C:\\files\\北航期间\\CAX数据解析\\test_workspace\\cae\\fluent_cff\\init_k86S01.dat.h5",
+        "format": "FLUENT_CFF",
+        "bytes": 4125484,
+        "sha256": "26ad050a91562489d3a5d61674cdf3ff7f0e39c5ced88a23b2c560e4255bfae0",
+        "hash_skipped": false,
+        "hash_skip_reason": null
+      }
+    ],
+    "parser": {
+      "name": "cae_pipeline",
+      "version": "0.2 (Fluent CFF + h5py)"
+    },
+    "parsed_at": "2026-10-30T13:42:04+08:00",
+    "solver": "ANSYS Fluent 25.1",
+    "dataset": {
+      "source": "C:\\files\\北航期间\\CAX数据解析\\test_workspace",
+      "entry": "cae/fluent_cff",
+      "access": "stream",
+      "case_file": "cae/fluent_cff/init_k86S01.cas.h5",
+      "data_files": [
+        "cae/fluent_cff/init_k86S01.dat.h5"
+      ],
+      "case_bytes": 40474148,
+      "data_bytes": 4125484
+    }
+  },
+  "meta": {
+    "validation": {
+      "is_valid": true,
+      "warnings": [],
+      "errors": []
+    },
+    "provenance": {
+      "source_files": [
+        "C:\\files\\北航期间\\CAX数据解析\\test_workspace\\cae\\fluent_cff\\init_k86S01.cas.h5",
+        "C:\\files\\北航期间\\CAX数据解析\\test_workspace\\cae\\fluent_cff\\init_k86S01.dat.h5"
+      ],
+      "steps": [
+        "dataset_index",
+        "open_case_stream",
+        "read_mesh",
+        "read_setup",
+        "read_results",
+        "derive_metrics",
+        "render_views",
+        "visual_describe",
+        "schema_validate"
+      ]
+    },
+    "capabilities": {
+      "geometry": true,
+      "mesh": true,
+      "setup": true,
+      "results": true,
+      "render": true,
+      "vision": true
+    },
+    "tags": [
+      "cae",
+      "fluent",
+      "cfd"
+    ],
+    "domain": "commercial_aircraft"
+  },
+  "content": {
+    "analysis": {
+      "physics": "multiphase_flow",
+      "solver": "ANSYS Fluent 25.1",
+      "models": {
+        "turbulence": "k-omega SST",
+        "turbulence_flags": [
+          "rp-kw?"
+        ],
+        "energy_equation": false,
+        "multiphase": {
+          "enabled": true,
+          "model": "VOF",
+          "phase_count": 3,
+          "evidence": [
+            "结果文件中存在 SV_VOF 场"
+          ]
+        },
+        "gravity": [
+          0.0,
+          0.0,
+          -9.81
+        ],
+        "surface_tension": {
+          "pair": [
+            "voda",
+            "vzduch"
+          ],
+          "value": 0.075,
+          "unit": "N/m"
+        },
+        "other_models": {
+          "multiphase": false,
+          "discrete phase (DPM)": false,
+          "PDF combustion": false,
+          "premixed combustion": false,
+          "melting/solidification": false,
+          "solar load": false,
+          "wall film": false
+        }
+      },
+      "phases": [
+        {
+          "id": 1,
+          "name": "mixture",
+          "material": null,
+          "parent_id": null,
+          "role": "mixture (父相)"
+        },
+        {
+          "id": 3,
+          "name": "voda",
+          "material": "water-liquid",
+          "parent_id": 1,
+          "role": "phase"
+        },
+        {
+          "id": 2,
+          "name": "vzduch",
+          "material": "air",
+          "parent_id": 1,
+          "role": "phase"
+        }
+      ],
+      "time": {
+        "transient": true,
+        "time_step_size_s": 4e-09,
+        "total_time_steps": 500,
+        "flow_time_s": 0.0,
+        "time_step_index": 0,
+        "case_file": "init_k86S01.cas.h5"
+      },
+      "units": {
+        "coordinate_unit": "m",
+        "coordinate_unit_note": "Fluent CFF 中坐标与物理量以 SI 存储",
+        "display_units": {
+          "length": {
+            "unit": "um",
+            "scale": 1e-06
+          }
+        },
+        "operating_units": {
+          "length": "m",
+          "velocity": "m/s",
+          "pressure": "Pa",
+          "temperature": "K",
+          "density": "kg/m^3",
+          "viscosity": "kg/(m*s)"
+        }
+      },
+      "operating_conditions": {
+        "pressure": 101325.0,
+        "temperature": 288.16,
+        "density": 1.225
+      }
+    },
+    "mesh": {
+      "dimension": 3,
+      "nodes": 930591,
+      "faces": 3844867,
+      "cells": 1521243,
+      "boundary_faces": 171902,
+      "interior_faces": 3672965,
+      "bbox": {
+        "xmin": -3e-05,
+        "ymin": -3e-05,
+        "zmin": -1.3350431871117507e-20,
+        "xmax": 3e-05,
+        "ymax": 3e-05,
+        "zmax": 2.5e-05
+      },
+      "extent": {
+        "dx": 6e-05,
+        "dy": 6e-05,
+        "dz": 2.5000000000000015e-05
+      },
+      "cell_types": {
+        "tet": 860900,
+        "hex": 603708,
+        "poly": 56635
+      },
+      "zones": {
+        "faces": [
+          {
+            "id": 209561,
+            "name": "interior--fluid_top",
+            "type": "interior",
+            "type_code": 2,
+            "count": 3672965,
+            "face_type_code": 0,
+            "adjacent_cell_zone": 17,
+            "opposite_cell_zone": 17,
+            "total_area": 4.942798923663087e-07
+          },
+          {
+            "id": 21,
+            "name": "top_inlet",
+            "type": "velocity-inlet",
+            "type_code": 10,
+            "count": 1466,
+            "face_type_code": 3,
+            "adjacent_cell_zone": 17,
+            "opposite_cell_zone": 0,
+            "total_area": 3.6e-09
+          },
+          {
+            "id": 23,
+            "name": "side_inlet",
+            "type": "velocity-inlet",
+            "type_code": 10,
+            "count": 5254,
+            "face_type_code": 3,
+            "adjacent_cell_zone": 17,
+            "opposite_cell_zone": 0,
+            "total_area": 6.000000000000001e-09
+          },
+          {
+            "id": 209558,
+            "name": "wall",
+            "type": "wall",
+            "type_code": 3,
+            "count": 165182,
+            "face_type_code": 3,
+            "adjacent_cell_zone": 17,
+            "opposite_cell_zone": 0,
+            "total_area": 8.049843827389996e-09
+          }
+        ],
+        "cells": [
+          {
+            "id": 17,
+            "name": "fluid_top",
+            "type": "fluid",
+            "type_code": 1,
+            "count": 1521243
+          }
+        ]
+      },
+      "quality": {
+        "face_area_sampled": {
+          "count": 226174,
+          "min": 7.549631763931891e-15,
+          "max": 4.7737816304127545e-12,
+          "mean": 1.3334536652349726e-13,
+          "std": 2.3754291047227975e-13,
+          "p1": 1.7701641273127656e-14,
+          "p25": 3.562803365861605e-14,
+          "p50": 5.4931641781932536e-14,
+          "p75": 8.343474938450179e-14,
+          "p99": 8.789062685109206e-13
+        },
+        "cell_volume": {
+          "count": 1521243,
+          "min": 2.632227599729302e-22,
+          "max": 2.8056082179273632e-18,
+          "mean": 5.837331719287846e-20,
+          "std": 1.7135557776100774e-19,
+          "p1": 9.352714708720134e-22,
+          "p25": 2.029964150437672e-21,
+          "p50": 1.287460327148379e-20,
+          "p75": 1.2874603271485066e-20,
+          "p99": 8.239746093750082e-19
+        },
+        "cells_with_nonpositive_volume": 0,
+        "volume_orientation_flipped": true,
+        "cell_volume_uniformity": 2.9355,
+        "mean_cells_per_face": 2.527,
+        "mesh_density_cells_per_unit_volume": 1.713111483275444e+19,
+        "domain_volume_fraction_of_bbox": 0.986667
+      }
+    },
+    "setup": {
+      "materials": [
+        {
+          "name": "air",
+          "role": "phase 2 (vzduch)"
+        },
+        {
+          "name": "water-liquid",
+          "role": "phase 3 (voda)"
+        }
+      ],
+      "boundary_conditions": [
+        {
+          "name": "interior--fluid_top",
+          "type": "interior",
+          "type_code": 2,
+          "zone_id": 209561,
+          "faces": 3672965,
+          "adjacent_cell_zone": 17,
+          "opposite_cell_zone": 17,
+          "is_boundary": false,
+          "per_phase": [
+            {
+              "phase": 1,
+              "phase_name": "mixture",
+              "material": null
+            },
+            {
+              "phase": 2,
+              "phase_name": "vzduch",
+              "material": null
+            },
+            {
+              "phase": 3,
+              "phase_name": "voda",
+              "material": null
+            }
+          ]
+        },
+        {
+          "name": "top_inlet",
+          "type": "velocity-inlet",
+          "type_code": 10,
+          "zone_id": 21,
+          "faces": 1466,
+          "adjacent_cell_zone": 17,
+          "opposite_cell_zone": 0,
+          "is_boundary": true,
+          "per_phase": [
+            {
+              "phase": 1,
+              "phase_name": "mixture",
+              "material": null,
+              "velocity_magnitude": 0.0,
+              "velocity_x": 0.0,
+              "velocity_y": 0.0,
+              "velocity_z": 0.0,
+              "temperature": 300.0
+            },
+            {
+              "phase": 2,
+              "phase_name": "vzduch",
+              "material": null,
+              "velocity_magnitude": 0.0,
+              "velocity_x": 0.0,
+              "velocity_y": 0.0,
+              "velocity_z": 0.0,
+              "temperature": 300.0
+            },
+            {
+              "phase": 3,
+              "phase_name": "voda",
+              "material": null,
+              "velocity_magnitude": 0.0,
+              "velocity_x": 0.0,
+              "velocity_y": 0.0,
+              "velocity_z": 0.0,
+              "temperature": 300.0
+            }
+          ]
+        },
+        {
+          "name": "side_inlet",
+          "type": "velocity-inlet",
+          "type_code": 10,
+          "zone_id": 23,
+          "faces": 5254,
+          "adjacent_cell_zone": 17,
+          "opposite_cell_zone": 0,
+          "is_boundary": true,
+          "per_phase": [
+            {
+              "phase": 1,
+              "phase_name": "mixture",
+              "material": null,
+              "velocity_magnitude": 0.0,
+              "velocity_x": 0.0,
+              "velocity_y": 0.0,
+              "velocity_z": 0.0,
+              "temperature": 300.0
+            },
+            {
+              "phase": 2,
+              "phase_name": "vzduch",
+              "material": null,
+              "velocity_magnitude": 0.0,
+              "velocity_x": 0.0,
+              "velocity_y": 0.0,
+              "velocity_z": 0.0,
+              "temperature": 300.0
+            },
+            {
+              "phase": 3,
+              "phase_name": "voda",
+              "material": null,
+              "velocity_magnitude": 0.0,
+              "velocity_x": 0.0,
+              "velocity_y": 0.0,
+              "velocity_z": 0.0,
+              "temperature": 300.0
+            }
+          ]
+        },
+        {
+          "name": "wall",
+          "type": "wall",
+          "type_code": 3,
+          "zone_id": 209558,
+          "faces": 165182,
+          "adjacent_cell_zone": 17,
+          "opposite_cell_zone": 0,
+          "is_boundary": true,
+          "per_phase": [
+            {
+              "phase": 1,
+              "phase_name": "mixture",
+              "material": "aluminum",
+              "velocity_magnitude": 0.0,
+              "velocity_x": 0.0,
+              "velocity_y": 0.0,
+              "velocity_z": 0.0,
+              "temperature": 300.0,
+              "roughness_height": 0.0
+            },
+            {
+              "phase": 2,
+              "phase_name": "vzduch",
+              "material": "aluminum",
+              "velocity_magnitude": 0.0,
+              "velocity_x": 0.0,
+              "velocity_y": 0.0,
+              "velocity_z": 0.0,
+              "temperature": 300.0,
+              "roughness_height": 0.0
+            },
+            {
+              "phase": 3,
+              "phase_name": "voda",
+              "material": "aluminum",
+              "velocity_magnitude": 0.0,
+              "velocity_x": 0.0,
+              "velocity_y": 0.0,
+              "velocity_z": 0.0,
+              "temperature": 300.0,
+              "roughness_height": 0.0
+            }
+          ]
+        }
+      ],
+      "cell_zones": [
+        {
+          "name": "fluid_top",
+          "type": "fluid",
+          "zone_id": 17,
+          "cells": 1521243,
+          "materials": [
+            "air",
+            "water-liquid"
+          ],
+          "per_phase_material": [
+            {
+              "phase": 1,
+              "phase_name": "mixture",
+              "material": "water-liquid"
+            },
+            {
+              "phase": 2,
+              "phase_name": "vzduch",
+              "material": "air"
+            },
+            {
+              "phase": 3,
+              "phase_name": "voda",
+              "material": "water-liquid"
+            }
+          ]
+        }
+      ],
+      "initial_conditions": {
+        "cell_registers": [
+          {
+            "name": "region_0",
+            "type": "sphere",
+            "center": [
+              0.0,
+              0.0,
+              9e-06
+            ],
+            "radius": 5e-06,
+            "inside": true,
+            "create-volume-surface": false
+          }
+        ]
+      },
+      "surface": {
+        "type": "dry",
+        "pre_existing_film": null
+      }
+    },
+    "field_catalog": {
+      "available": {
+        "phase-1": {
+          "cells": [
+            {
+              "field": "SV_BF_V",
+              "semantic": "body_force",
+              "unit": "N/m^3",
+              "note": "体积力矢量"
+            },
+            {
+              "field": "SV_DENSITY",
+              "semantic": "density",
+              "unit": "kg/m^3",
+              "note": "密度"
+            },
+            {
+              "field": "SV_DENSITY_M1",
+              "semantic": "density_previous",
+              "unit": "kg/m^3",
+              "note": "上一时间步密度"
+            },
+            {
+              "field": "SV_MU_LAM",
+              "semantic": "viscosity",
+              "unit": "kg/(m*s)",
+              "note": "层流粘度"
+            },
+            {
+              "field": "SV_P",
+              "semantic": "pressure",
+              "unit": "Pa",
+              "note": "静压（表压）"
+            },
+            {
+              "field": "SV_P_M1",
+              "semantic": "pressure_previous",
+              "unit": "Pa",
+              "note": "上一时间步静压"
+            },
+            {
+              "field": "SV_U",
+              "semantic": "velocity",
+              "unit": "m/s",
+              "note": "速度 x 分量"
+            },
+            {
+              "field": "SV_U_M1",
+              "semantic": "velocity_previous",
+              "unit": "m/s",
+              "note": "上一时间步速度 x 分量"
+            },
+            {
+              "field": "SV_V",
+              "semantic": "velocity",
+              "unit": "m/s",
+              "note": "速度 y 分量"
+            },
+            {
+              "field": "SV_V_M1",
+              "semantic": "velocity_previous",
+              "unit": "m/s",
+              "note": "上一时间步速度 y 分量"
+            },
+            {
+              "field": "SV_W",
+              "semantic": "velocity",
+              "unit": "m/s",
+              "note": "速度 z 分量"
+            },
+            {
+              "field": "SV_W_M1",
+              "semantic": "velocity_previous",
+              "unit": "m/s",
+              "note": "上一时间步速度 z 分量"
+            }
+          ],
+          "faces": [
+            {
+              "field": "SV_DENSITY",
+              "semantic": "density",
+              "unit": "kg/m^3",
+              "note": "密度"
+            },
+            {
+              "field": "SV_FLUX",
+              "semantic": "mass_flux",
+              "unit": "kg/s",
+              "note": "面质量流量"
+            },
+            {
+              "field": "SV_P",
+              "semantic": "pressure",
+              "unit": "Pa",
+              "note": "静压（表压）"
+            },
+            {
+              "field": "SV_U",
+              "semantic": "velocity",
+              "unit": "m/s",
+              "note": "速度 x 分量"
+            },
+            {
+              "field": "SV_V",
+              "semantic": "velocity",
+              "unit": "m/s",
+              "note": "速度 y 分量"
+            },
+            {
+              "field": "SV_VFLUX",
+              "semantic": "volume_flux",
+              "unit": "m^3/s",
+              "note": "面体积流量"
+            },
+            {
+              "field": "SV_VFLUX_M1",
+              "semantic": "SV_VFLUX_M1",
+              "unit": null,
+              "note": "未登记的场"
+            },
+            {
+              "field": "SV_W",
+              "semantic": "velocity",
+              "unit": "m/s",
+              "note": "速度 z 分量"
+            },
+            {
+              "field": "SV_WALL_DIFFUSIVE_BC_MFLUX",
+              "semantic": "wall_diffusive_mass_flux",
+              "unit": "kg/(m^2*s)",
+              "note": "壁面扩散质量通量"
+            },
+            {
+              "field": "SV_WALL_SHEAR",
+              "semantic": "wall_shear_stress",
+              "unit": "Pa",
+              "note": "壁面剪应力矢量"
+            },
+            {
+              "field": "SV_WALL_V",
+              "semantic": "wall_velocity",
+              "unit": "m/s",
+              "note": "壁面速度矢量"
+            },
+            {
+              "field": "SV_WALL_VV",
+              "semantic": "SV_WALL_VV",
+              "unit": null,
+              "note": "未登记的场"
+            }
+          ]
+        },
+        "phase-2": {
+          "cells": [
+            {
+              "field": "SV_DENSITY",
+              "semantic": "density",
+              "unit": "kg/m^3",
+              "note": "密度"
+            },
+            {
+              "field": "SV_DENSITY_M1",
+              "semantic": "density_previous",
+              "unit": "kg/m^3",
+              "note": "上一时间步密度"
+            },
+            {
+              "field": "SV_MU_LAM",
+              "semantic": "viscosity",
+              "unit": "kg/(m*s)",
+              "note": "层流粘度"
+            },
+            {
+              "field": "SV_VOF",
+              "semantic": "volume_fraction",
+              "unit": "1",
+              "note": "相体积分数（VOF）"
+            },
+            {
+              "field": "SV_VOF_M1",
+              "semantic": "volume_fraction_previous",
+              "unit": "1",
+              "note": "上一时间步相体积分数"
+            }
+          ],
+          "faces": [
+            {
+              "field": "SV_DENSITY",
+              "semantic": "density",
+              "unit": "kg/m^3",
+              "note": "密度"
+            },
+            {
+              "field": "SV_FLUX",
+              "semantic": "mass_flux",
+              "unit": "kg/s",
+              "note": "面质量流量"
+            },
+            {
+              "field": "SV_VOF",
+              "semantic": "volume_fraction",
+              "unit": "1",
+              "note": "相体积分数（VOF）"
+            },
+            {
+              "field": "SV_WALL_DIFFUSIVE_BC_MFLUX",
+              "semantic": "wall_diffusive_mass_flux",
+              "unit": "kg/(m^2*s)",
+              "note": "壁面扩散质量通量"
+            }
+          ]
+        },
+        "phase-3": {
+          "cells": [
+            {
+              "field": "SV_DENSITY",
+              "semantic": "density",
+              "unit": "kg/m^3",
+              "note": "密度"
+            },
+            {
+              "field": "SV_DENSITY_M1",
+              "semantic": "density_previous",
+              "unit": "kg/m^3",
+              "note": "上一时间步密度"
+            },
+            {
+              "field": "SV_MU_LAM",
+              "semantic": "viscosity",
+              "unit": "kg/(m*s)",
+              "note": "层流粘度"
+            },
+            {
+              "field": "SV_VOF",
+              "semantic": "volume_fraction",
+              "unit": "1",
+              "note": "相体积分数（VOF）"
+            },
+            {
+              "field": "SV_VOF_M1",
+              "semantic": "volume_fraction_previous",
+              "unit": "1",
+              "note": "上一时间步相体积分数"
+            }
+          ],
+          "faces": [
+            {
+              "field": "SV_DENSITY",
+              "semantic": "density",
+              "unit": "kg/m^3",
+              "note": "密度"
+            },
+            {
+              "field": "SV_FLUX",
+              "semantic": "mass_flux",
+              "unit": "kg/s",
+              "note": "面质量流量"
+            },
+            {
+              "field": "SV_VOF",
+              "semantic": "volume_fraction",
+              "unit": "1",
+              "note": "相体积分数（VOF）"
+            },
+            {
+              "field": "SV_WALL_DIFFUSIVE_BC_MFLUX",
+              "semantic": "wall_diffusive_mass_flux",
+              "unit": "kg/(m^2*s)",
+              "note": "壁面扩散质量通量"
+            }
+          ]
+        }
+      },
+      "not_saved_in_this_file": [
+        {
+          "field": "SV_T",
+          "semantic": "temperature",
+          "unit": "K",
+          "note": "温度"
+        },
+        {
+          "field": "SV_K",
+          "semantic": "turbulent_kinetic_energy",
+          "unit": "m^2/s^2",
+          "note": "湍动能 k"
+        },
+        {
+          "field": "SV_OMEGA",
+          "semantic": "specific_dissipation",
+          "unit": "1/s",
+          "note": "比耗散率 omega"
+        },
+        {
+          "field": "SV_EPSILON",
+          "semantic": "turbulent_dissipation",
+          "unit": "m^2/s^3",
+          "note": "湍流耗散率"
+        },
+        {
+          "field": "SV_NUT",
+          "semantic": "turbulent_viscosity",
+          "unit": "kg/(m*s)",
+          "note": "湍流粘度"
+        }
+      ]
+    },
+    "results": [
+      {
+        "field": "SV_BF_V",
+        "semantic": "body_force",
+        "zone": null,
+        "unit": "N/m^3",
+        "note": "体积力矢量",
+        "phase": 1,
+        "location": "cells",
+        "coverage": 1.0,
+        "defined_values": 4563729,
+        "undefined_values": 0,
+        "sections": [
+          {
+            "min_id": 1,
+            "max_id": 1521243,
+            "count": 1521243
+          }
+        ],
+        "components": [
+          "x",
+          "y",
+          "z"
+        ],
+        "component_count": null,
+        "stats": {
+          "magnitude": {
+            "count": 1521243,
+            "min": 0.0,
+            "max": 0.0,
+            "mean": 0.0,
+            "std": 0.0,
+            "p1": 0.0,
+            "p25": 0.0,
+            "p50": 0.0,
+            "p75": 0.0,
+            "p99": 0.0
+          },
+          "x": {
+            "count": 1521243,
+            "min": 0.0,
+            "max": 0.0,
+            "mean": 0.0,
+            "std": 0.0,
+            "p1": 0.0,
+            "p25": 0.0,
+            "p50": 0.0,
+            "p75": 0.0,
+            "p99": 0.0
+          },
+          "y": {
+            "count": 1521243,
+            "min": 0.0,
+            "max": 0.0,
+            "mean": 0.0,
+            "std": 0.0,
+            "p1": 0.0,
+            "p25": 0.0,
+            "p50": 0.0,
+            "p75": 0.0,
+            "p99": 0.0
+          },
+          "z": {
+            "count": 1521243,
+            "min": 0.0,
+            "max": 0.0,
+            "mean": 0.0,
+            "std": 0.0,
+            "p1": 0.0,
+            "p25": 0.0,
+            "p50": 0.0,
+            "p75": 0.0,
+            "p99": 0.0
+          }
+        }
+      },
+      {
+        "field": "SV_DENSITY",
+        "semantic": "density",
+        "zone": null,
+        "unit": "kg/m^3",
+        "note": "密度",
+        "phase": 1,
+        "location": "cells",
+        "coverage": 1.0,
+        "defined_values": 1521243,
+        "undefined_values": 0,
+        "sections": [
+          {
+            "min_id": 1,
+            "max_id": 1521243,
+            "count": 1521243
+          }
+        ],
+        "components": null,
+        "component_count": null,
+        "stats": {
+          "count": 1521243,
+          "min": 1.225,
+          "max": 998.2,
+          "mean": 27.892965957446293,
+          "std": 158.9442484517216,
+          "p1": 1.225,
+          "p25": 1.225,
+          "p50": 1.225,
+          "p75": 1.225,
+          "p99": 998.2
+        }
+      },
+      {
+        "field": "SV_DENSITY_M1",
+        "semantic": "density_previous",
+        "zone": null,
+        "unit": "kg/m^3",
+        "note": "上一时间步密度",
+        "phase": 1,
+        "location": "cells",
+        "coverage": 1.0,
+        "defined_values": 1521243,
+        "undefined_values": 0,
+        "sections": [
+          {
+            "min_id": 1,
+            "max_id": 1521243,
+            "count": 1521243
+          }
+        ],
+        "components": null,
+        "component_count": null,
+        "stats": {
+          "count": 1521243,
+          "min": 1.225,
+          "max": 1.225,
+          "mean": 1.2249999999999999,
+          "std": 2.220446049250313e-16,
+          "p1": 1.225,
+          "p25": 1.225,
+          "p50": 1.225,
+          "p75": 1.225,
+          "p99": 1.225
+        }
+      },
+      {
+        "field": "SV_MU_LAM",
+        "semantic": "viscosity",
+        "zone": null,
+        "unit": "kg/(m*s)",
+        "note": "层流粘度",
+        "phase": 1,
+        "location": "cells",
+        "coverage": 1.0,
+        "defined_values": 1521243,
+        "undefined_values": 0,
+        "sections": [
+          {
+            "min_id": 1,
+            "max_id": 1521243,
+            "count": 1521243
+          }
+        ],
+        "components": null,
+        "component_count": null,
+        "stats": {
+          "count": 1521243,
+          "min": 1.7894e-05,
+          "max": 0.001003,
+          "mean": 4.424448348501827e-05,
+          "std": 0.00015705201516114415,
+          "p1": 1.7894e-05,
+          "p25": 1.7894e-05,
+          "p50": 1.7894e-05,
+          "p75": 1.7894e-05,
+          "p99": 0.001003
+        }
+      },
+      {
+        "field": "SV_P",
+        "semantic": "pressure",
+        "zone": null,
+        "unit": "Pa",
+        "note": "静压（表压）",
+        "phase": 1,
+        "location": "cells",
+        "coverage": 1.0,
+        "defined_values": 1521243,
+        "undefined_values": 0,
+        "sections": [
+          {
+            "min_id": 1,
+            "max_id": 1521243,
+            "count": 1521243
+          }
+        ],
+        "components": null,
+        "component_count": null,
+        "stats": {
+          "count": 1521243,
+          "min": 0.0,
+          "max": 0.0,
+          "mean": 0.0,
+          "std": 0.0,
+          "p1": 0.0,
+          "p25": 0.0,
+          "p50": 0.0,
+          "p75": 0.0,
+          "p99": 0.0
+        }
+      },
+      {
+        "field": "SV_P_M1",
+        "semantic": "pressure_previous",
+        "zone": null,
+        "unit": "Pa",
+        "note": "上一时间步静压",
+        "phase": 1,
+        "location": "cells",
+        "coverage": 1.0,
+        "defined_values": 0,
+        "undefined_values": 1521243,
+        "sections": [
+          {
+            "min_id": 1,
+            "max_id": 1521243,
+            "count": 1521243
+          }
+        ],
+        "components": null,
+        "component_count": null,
+        "stats": {
+          "count": 0
+        }
+      },
+      {
+        "field": "SV_U",
+        "semantic": "velocity",
+        "zone": null,
+        "unit": "m/s",
+        "note": "速度 x 分量",
+        "phase": 1,
+        "location": "cells",
+        "coverage": 1.0,
+        "defined_values": 1521243,
+        "undefined_values": 0,
+        "sections": [
+          {
+            "min_id": 1,
+            "max_id": 1521243,
+            "count": 1521243
+          }
+        ],
+        "components": null,
+        "component_count": null,
+        "stats": {
+          "count": 1521243,
+          "min": 0.0,
+          "max": 0.0,
+          "mean": 0.0,
+          "std": 0.0,
+          "p1": 0.0,
+          "p25": 0.0,
+          "p50": 0.0,
+          "p75": 0.0,
+          "p99": 0.0
+        }
+      },
+      {
+        "field": "SV_U_M1",
+        "semantic": "velocity_previous",
+        "zone": null,
+        "unit": "m/s",
+        "note": "上一时间步速度 x 分量",
+        "phase": 1,
+        "location": "cells",
+        "coverage": 1.0,
+        "defined_values": 1521243,
+        "undefined_values": 0,
+        "sections": [
+          {
+            "min_id": 1,
+            "max_id": 1521243,
+            "count": 1521243
+          }
+        ],
+        "components": null,
+        "component_count": null,
+        "stats": {
+          "count": 1521243,
+          "min": 0.0,
+          "max": 0.0,
+          "mean": 0.0,
+          "std": 0.0,
+          "p1": 0.0,
+          "p25": 0.0,
+          "p50": 0.0,
+          "p75": 0.0,
+          "p99": 0.0
+        }
+      },
+      {
+        "field": "SV_V",
+        "semantic": "velocity",
+        "zone": null,
+        "unit": "m/s",
+        "note": "速度 y 分量",
+        "phase": 1,
+        "location": "cells",
+        "coverage": 1.0,
+        "defined_values": 1521243,
+        "undefined_values": 0,
+        "sections": [
+          {
+            "min_id": 1,
+            "max_id": 1521243,
+            "count": 1521243
+          }
+        ],
+        "components": null,
+        "component_count": null,
+        "stats": {
+          "count": 1521243,
+          "min": 0.0,
+          "max": 0.0,
+          "mean": 0.0,
+          "std": 0.0,
+          "p1": 0.0,
+          "p25": 0.0,
+          "p50": 0.0,
+          "p75": 0.0,
+          "p99": 0.0
+        }
+      },
+      {
+        "field": "SV_V_M1",
+        "semantic": "velocity_previous",
+        "zone": null,
+        "unit": "m/s",
+        "note": "上一时间步速度 y 分量",
+        "phase": 1,
+        "location": "cells",
+        "coverage": 1.0,
+        "defined_values": 1521243,
+        "undefined_values": 0,
+        "sections": [
+          {
+            "min_id": 1,
+            "max_id": 1521243,
+            "count": 1521243
+          }
+        ],
+        "components": null,
+        "component_count": null,
+        "stats": {
+          "count": 1521243,
+          "min": 0.0,
+          "max": 0.0,
+          "mean": 0.0,
+          "std": 0.0,
+          "p1": 0.0,
+          "p25": 0.0,
+          "p50": 0.0,
+          "p75": 0.0,
+          "p99": 0.0
+        }
+      },
+      {
+        "field": "SV_W",
+        "semantic": "velocity",
+        "zone": null,
+        "unit": "m/s",
+        "note": "速度 z 分量",
+        "phase": 1,
+        "location": "cells",
+        "coverage": 1.0,
+        "defined_values": 1521243,
+        "undefined_values": 0,
+        "sections": [
+          {
+            "min_id": 1,
+            "max_id": 1521243,
+            "count": 1521243
+          }
+        ],
+        "components": null,
+        "component_count": null,
+        "stats": {
+          "count": 1521243,
+          "min": -50.0,
+          "max": 0.0,
+          "mean": -1.3386421498734915,
+          "std": 8.07094447312436,
+          "p1": -50.0,
+          "p25": 0.0,
+          "p50": 0.0,
+          "p75": 0.0,
+          "p99": 0.0
+        }
+      },
+      {
+        "field": "SV_W_M1",
+        "semantic": "velocity_previous",
+        "zone": null,
+        "unit": "m/s",
+        "note": "上一时间步速度 z 分量",
+        "phase": 1,
+        "location": "cells",
+        "coverage": 1.0,
+        "defined_values": 1521243,
+        "undefined_values": 0,
+        "sections": [
+          {
+            "min_id": 1,
+            "max_id": 1521243,
+            "count": 1521243
+          }
+        ],
+        "components": null,
+        "component_count": null,
+        "stats": {
+          "count": 1521243,
+          "min": -50.0,
+          "max": 0.0,
+          "mean": -1.3386421498734915,
+          "std": 8.07094447312436,
+          "p1": -50.0,
+          "p25": 0.0,
+          "p50": 0.0,
+          "p75": 0.0,
+          "p99": 0.0
+        }
+      },
+      {
+        "field": "SV_DENSITY",
+        "semantic": "density",
+        "zone": null,
+        "unit": "kg/m^3",
+        "note": "密度",
+        "phase": 1,
+        "location": "faces",
+        "coverage": 1.0,
+        "defined_values": 3844867,
+        "undefined_values": 0,
+        "sections": [
+          {
+            "min_id": 1,
+            "max_id": 3844867,
+            "count": 3844867
+          }
+        ],
+        "components": null,
+        "component_count": null,
+        "stats": {
+          "count": 1922434,
+          "min": 1.225,
+          "max": 998.2,
+          "mean": 32.85252011520139,
+          "std": 172.63909100198364,
+          "p1": 1.225,
+          "p25": 1.225,
+          "p50": 1.225,
+          "p75": 1.225,
+          "p99": 998.2
+        }
+      },
+      {
+        "field": "SV_FLUX",
+        "semantic": "mass_flux",
+        "zone": null,
+        "unit": "kg/s",
+        "note": "面质量流量",
+        "phase": 1,
+        "location": "faces",
+        "coverage": 1.0,
+        "defined_values": 3844867,
+        "undefined_values": 0,
+        "sections": [
+          {
+            "min_id": 1,
+            "max_id": 3844867,
+            "count": 3844867
+          }
+        ],
+        "components": null,
+        "component_count": null,
+        "stats": {
+          "count": 1922434,
+          "min": 0.0,
+          "max": 3.364562988281268e-12,
+          "mean": 3.662642875503443e-14,
+          "std": 3.4601715803917934e-13,
+          "p1": 0.0,
+          "p25": 0.0,
+          "p50": 0.0,
+          "p75": 0.0,
+          "p99": 3.364562988281244e-12
+        }
+      },
+      {
+        "field": "SV_P",
+        "semantic": "pressure",
+        "zone": null,
+        "unit": "Pa",
+        "note": "静压（表压）",
+        "phase": 1,
+        "location": "faces",
+        "coverage": 1.0,
+        "defined_values": 3844867,
+        "undefined_values": 0,
+        "sections": [
+          {
+            "min_id": 1,
+            "max_id": 3844867,
+            "count": 3844867
+          }
+        ],
+        "components": null,
+        "component_count": null,
+        "stats": {
+          "count": 1922434,
+          "min": 0.0,
+          "max": 0.0,
+          "mean": 0.0,
+          "std": 0.0,
+          "p1": 0.0,
+          "p25": 0.0,
+          "p50": 0.0,
+          "p75": 0.0,
+          "p99": 0.0
+        }
+      },
+      {
+        "field": "SV_U",
+        "semantic": "velocity",
+        "zone": null,
+        "unit": "m/s",
+        "note": "速度 x 分量",
+        "phase": 1,
+        "location": "faces",
+        "coverage": 0.0447,
+        "defined_values": 171902,
+        "undefined_values": 3672965,
+        "sections": [
+          {
+            "min_id": 3672966,
+            "max_id": 3844867,
+            "count": 171902
+          }
+        ],
+        "components": null,
+        "component_count": null,
+        "stats": {
+          "count": 171902,
+          "min": 0.0,
+          "max": 0.0,
+          "mean": 0.0,
+          "std": 0.0,
+          "p1": 0.0,
+          "p25": 0.0,
+          "p50": 0.0,
+          "p75": 0.0,
+          "p99": 0.0
+        }
+      },
+      {
+        "field": "SV_V",
+        "semantic": "velocity",
+        "zone": null,
+        "unit": "m/s",
+        "note": "速度 y 分量",
+        "phase": 1,
+        "location": "faces",
+        "coverage": 0.0447,
+        "defined_values": 171902,
+        "undefined_values": 3672965,
+        "sections": [
+          {
+            "min_id": 3672966,
+            "max_id": 3844867,
+            "count": 171902
+          }
+        ],
+        "components": null,
+        "component_count": null,
+        "stats": {
+          "count": 171902,
+          "min": 0.0,
+          "max": 0.0,
+          "mean": 0.0,
+          "std": 0.0,
+          "p1": 0.0,
+          "p25": 0.0,
+          "p50": 0.0,
+          "p75": 0.0,
+          "p99": 0.0
+        }
+      },
+      {
+        "field": "SV_VFLUX",
+        "semantic": "volume_flux",
+        "zone": null,
+        "unit": "m^3/s",
+        "note": "面体积流量",
+        "phase": 1,
+        "location": "faces",
+        "coverage": 1.0,
+        "defined_values": 3844867,
+        "undefined_values": 0,
+        "sections": [
+          {
+            "min_id": 1,
+            "max_id": 3844867,
+            "count": 3844867
+          }
+        ],
+        "components": null,
+        "component_count": null,
+        "stats": {
+          "count": 1922434,
+          "min": 0.0,
+          "max": 2.7465820312500145e-12,
+          "mean": 2.9899125514313825e-14,
+          "std": 2.8246298615443205e-13,
+          "p1": 0.0,
+          "p25": 0.0,
+          "p50": 0.0,
+          "p75": 0.0,
+          "p99": 2.7465820312499947e-12
+        }
+      },
+      {
+        "field": "SV_VFLUX_M1",
+        "semantic": "SV_VFLUX_M1",
+        "zone": null,
+        "unit": null,
+        "note": "未登记的场",
+        "phase": 1,
+        "location": "faces",
+        "coverage": 1.0,
+        "defined_values": 3844867,
+        "undefined_values": 0,
+        "sections": [
+          {
+            "min_id": 1,
+            "max_id": 3844867,
+            "count": 3844867
+          }
+        ],
+        "components": null,
+        "component_count": null,
+        "stats": {
+          "count": 1922434,
+          "min": 0.0,
+          "max": 0.0,
+          "mean": 0.0,
+          "std": 0.0,
+          "p1": 0.0,
+          "p25": 0.0,
+          "p50": 0.0,
+          "p75": 0.0,
+          "p99": 0.0
+        }
+      },
+      {
+        "field": "SV_W",
+        "semantic": "velocity",
+        "zone": null,
+        "unit": "m/s",
+        "note": "速度 z 分量",
+        "phase": 1,
+        "location": "faces",
+        "coverage": 0.0447,
+        "defined_values": 171902,
+        "undefined_values": 3672965,
+        "sections": [
+          {
+            "min_id": 3672966,
+            "max_id": 3844867,
+            "count": 171902
+          }
+        ],
+        "components": null,
+        "component_count": null,
+        "stats": {
+          "count": 171902,
+          "min": 0.0,
+          "max": 0.0,
+          "mean": 0.0,
+          "std": 0.0,
+          "p1": 0.0,
+          "p25": 0.0,
+          "p50": 0.0,
+          "p75": 0.0,
+          "p99": 0.0
+        }
+      },
+      {
+        "field": "SV_WALL_DIFFUSIVE_BC_MFLUX",
+        "semantic": "wall_diffusive_mass_flux",
+        "zone": null,
+        "unit": "kg/(m^2*s)",
+        "note": "壁面扩散质量通量",
+        "phase": 1,
+        "location": "faces",
+        "coverage": 0.043,
+        "defined_values": 165182,
+        "undefined_values": 3679685,
+        "sections": [
+          {
+            "min_id": 3679686,
+            "max_id": 3844867,
+            "count": 165182
+          }
+        ],
+        "components": null,
+        "component_count": null,
+        "stats": {
+          "count": 165182,
+          "min": 0.0,
+          "max": 0.0,
+          "mean": 0.0,
+          "std": 0.0,
+          "p1": 0.0,
+          "p25": 0.0,
+          "p50": 0.0,
+          "p75": 0.0,
+          "p99": 0.0
+        }
+      },
+      {
+        "field": "SV_WALL_SHEAR",
+        "semantic": "wall_shear_stress",
+        "zone": null,
+        "unit": "Pa",
+        "note": "壁面剪应力矢量",
+        "phase": 1,
+        "location": "faces",
+        "coverage": 0.043,
+        "defined_values": 495546,
+        "undefined_values": 11039055,
+        "sections": [
+          {
+            "min_id": 3679686,
+            "max_id": 3844867,
+            "count": 165182
+          }
+        ],
+        "components": [
+          "x",
+          "y",
+          "z"
+        ],
+        "component_count": null,
+        "stats": {
+          "magnitude": {
+            "count": 165182,
+            "min": 0.0,
+            "max": 0.0,
+            "mean": 0.0,
+            "std": 0.0,
+            "p1": 0.0,
+            "p25": 0.0,
+            "p50": 0.0,
+            "p75": 0.0,
+            "p99": 0.0
+          },
+          "x": {
+            "count": 165182,
+            "min": -0.0,
+            "max": -0.0,
+            "mean": 0.0,
+            "std": 0.0,
+            "p1": -0.0,
+            "p25": 0.0,
+            "p50": -0.0,
+            "p75": -0.0,
+            "p99": 0.0
+          },
+          "y": {
+            "count": 165182,
+            "min": -0.0,
+            "max": -0.0,
+            "mean": 0.0,
+            "std": 0.0,
+            "p1": -0.0,
+            "p25": 0.0,
+            "p50": -0.0,
+            "p75": -0.0,
+            "p99": 0.0
+          },
+          "z": {
+            "count": 165182,
+            "min": -0.0,
+            "max": -0.0,
+            "mean": 0.0,
+            "std": 0.0,
+            "p1": -0.0,
+            "p25": 0.0,
+            "p50": -0.0,
+            "p75": -0.0,
+            "p99": 0.0
+          }
+        }
+      },
+      {
+        "field": "SV_WALL_V",
+        "semantic": "wall_velocity",
+        "zone": null,
+        "unit": "m/s",
+        "note": "壁面速度矢量",
+        "phase": 1,
+        "location": "faces",
+        "coverage": 0.043,
+        "defined_values": 495546,
+        "undefined_values": 11039055,
+        "sections": [
+          {
+            "min_id": 3679686,
+            "max_id": 3844867,
+            "count": 165182
+          }
+        ],
+        "components": [
+          "x",
+          "y",
+          "z"
+        ],
+        "component_count": null,
+        "stats": {
+          "magnitude": {
+            "count": 165182,
+            "min": 0.0,
+            "max": 0.0,
+            "mean": 0.0,
+            "std": 0.0,
+            "p1": 0.0,
+            "p25": 0.0,
+            "p50": 0.0,
+            "p75": 0.0,
+            "p99": 0.0
+          },
+          "x": {
+            "count": 165182,
+            "min": 0.0,
+            "max": 0.0,
+            "mean": 0.0,
+            "std": 0.0,
+            "p1": 0.0,
+            "p25": 0.0,
+            "p50": 0.0,
+            "p75": 0.0,
+            "p99": 0.0
+          },
+          "y": {
+            "count": 165182,
+            "min": 0.0,
+            "max": 0.0,
+            "mean": 0.0,
+            "std": 0.0,
+            "p1": 0.0,
+            "p25": 0.0,
+            "p50": 0.0,
+            "p75": 0.0,
+            "p99": 0.0
+          },
+          "z": {
+            "count": 165182,
+            "min": 0.0,
+            "max": 0.0,
+            "mean": 0.0,
+            "std": 0.0,
+            "p1": 0.0,
+            "p25": 0.0,
+            "p50": 0.0,
+            "p75": 0.0,
+            "p99": 0.0
+          }
+        }
+      },
+      {
+        "field": "SV_WALL_VV",
+        "semantic": "SV_WALL_VV",
+        "zone": null,
+        "unit": null,
+        "note": "未登记的场",
+        "phase": 1,
+        "location": "faces",
+        "coverage": 0.043,
+        "defined_values": 495546,
+        "undefined_values": 11039055,
+        "sections": [
+          {
+            "min_id": 3679686,
+            "max_id": 3844867,
+            "count": 165182
+          }
+        ],
+        "components": [
+          "x",
+          "y",
+          "z"
+        ],
+        "component_count": null,
+        "stats": {
+          "magnitude": {
+            "count": 165182,
+            "min": 0.0,
+            "max": 0.0,
+            "mean": 0.0,
+            "std": 0.0,
+            "p1": 0.0,
+            "p25": 0.0,
+            "p50": 0.0,
+            "p75": 0.0,
+            "p99": 0.0
+          },
+          "x": {
+            "count": 165182,
+            "min": 0.0,
+            "max": 0.0,
+            "mean": 0.0,
+            "std": 0.0,
+            "p1": 0.0,
+            "p25": 0.0,
+            "p50": 0.0,
+            "p75": 0.0,
+            "p99": 0.0
+          },
+          "y": {
+            "count": 165182,
+            "min": 0.0,
+            "max": 0.0,
+            "mean": 0.0,
+            "std": 0.0,
+            "p1": 0.0,
+            "p25": 0.0,
+            "p50": 0.0,
+            "p75": 0.0,
+            "p99": 0.0
+          },
+          "z": {
+            "count": 165182,
+            "min": 0.0,
+            "max": 0.0,
+            "mean": 0.0,
+            "std": 0.0,
+            "p1": 0.0,
+            "p25": 0.0,
+            "p50": 0.0,
+            "p75": 0.0,
+            "p99": 0.0
+          }
+        }
+      },
+      {
+        "field": "SV_DENSITY",
+        "semantic": "density",
+        "zone": null,
+        "unit": "kg/m^3",
+        "note": "密度",
+        "phase": 2,
+        "location": "cells",
+        "coverage": 1.0,
+        "defined_values": 1521243,
+        "undefined_values": 0,
+        "sections": [
+          {
+            "min_id": 1,
+            "max_id": 1521243,
+            "count": 1521243
+          }
+        ],
+        "components": null,
+        "component_count": null,
+        "stats": {
+          "count": 1521243,
+          "min": 1.225,
+          "max": 1.225,
+          "mean": 1.2249999999999999,
+          "std": 2.220446049250313e-16,
+          "p1": 1.225,
+          "p25": 1.225,
+          "p50": 1.225,
+          "p75": 1.225,
+          "p99": 1.225
+        }
+      },
+      {
+        "field": "SV_DENSITY_M1",
+        "semantic": "density_previous",
+        "zone": null,
+        "unit": "kg/m^3",
+        "note": "上一时间步密度",
+        "phase": 2,
+        "location": "cells",
+        "coverage": 1.0,
+        "defined_values": 1521243,
+        "undefined_values": 0,
+        "sections": [
+          {
+            "min_id": 1,
+            "max_id": 1521243,
+            "count": 1521243
+          }
+        ],
+        "components": null,
+        "component_count": null,
+        "stats": {
+          "count": 1521243,
+          "min": 1.225,
+          "max": 1.225,
+          "mean": 1.2249999999999999,
+          "std": 2.220446049250313e-16,
+          "p1": 1.225,
+          "p25": 1.225,
+          "p50": 1.225,
+          "p75": 1.225,
+          "p99": 1.225
+        }
+      },
+      {
+        "field": "SV_MU_LAM",
+        "semantic": "viscosity",
+        "zone": null,
+        "unit": "kg/(m*s)",
+        "note": "层流粘度",
+        "phase": 2,
+        "location": "cells",
+        "coverage": 1.0,
+        "defined_values": 1521243,
+        "undefined_values": 0,
+        "sections": [
+          {
+            "min_id": 1,
+            "max_id": 1521243,
+            "count": 1521243
+          }
+        ],
+        "components": null,
+        "component_count": null,
+        "stats": {
+          "count": 1521243,
+          "min": 1.7894e-05,
+          "max": 1.7894e-05,
+          "mean": 1.7893999999999995e-05,
+          "std": 3.3881317890172014e-21,
+          "p1": 1.7894e-05,
+          "p25": 1.7894e-05,
+          "p50": 1.7894e-05,
+          "p75": 1.7894e-05,
+          "p99": 1.7894e-05
+        }
+      },
+      {
+        "field": "SV_VOF",
+        "semantic": "volume_fraction",
+        "zone": null,
+        "unit": "1",
+        "note": "相体积分数（VOF）",
+        "phase": 2,
+        "location": "cells",
+        "coverage": 1.0,
+        "defined_values": 1521243,
+        "undefined_values": 0,
+        "sections": [
+          {
+            "min_id": 1,
+            "max_id": 1521243,
+            "count": 1521243
+          }
+        ],
+        "components": null,
+        "component_count": null,
+        "stats": {
+          "count": 1521243,
+          "min": 0.0,
+          "max": 1.0,
+          "mean": 0.9732511186765503,
+          "std": 0.1594265136555296,
+          "p1": 0.0,
+          "p25": 1.0,
+          "p50": 1.0,
+          "p75": 1.0,
+          "p99": 1.0
+        }
+      },
+      {
+        "field": "SV_VOF_M1",
+        "semantic": "volume_fraction_previous",
+        "zone": null,
+        "unit": "1",
+        "note": "上一时间步相体积分数",
+        "phase": 2,
+        "location": "cells",
+        "coverage": 1.0,
+        "defined_values": 1521243,
+        "undefined_values": 0,
+        "sections": [
+          {
+            "min_id": 1,
+            "max_id": 1521243,
+            "count": 1521243
+          }
+        ],
+        "components": null,
+        "component_count": null,
+        "stats": {
+          "count": 1521243,
+          "min": 0.0,
+          "max": 1.0,
+          "mean": 0.9732511186765503,
+          "std": 0.1594265136555296,
+          "p1": 0.0,
+          "p25": 1.0,
+          "p50": 1.0,
+          "p75": 1.0,
+          "p99": 1.0
+        }
+      },
+      {
+        "field": "SV_DENSITY",
+        "semantic": "density",
+        "zone": null,
+        "unit": "kg/m^3",
+        "note": "密度",
+        "phase": 2,
+        "location": "faces",
+        "coverage": 0.0017,
+        "defined_values": 6720,
+        "undefined_values": 3838147,
+        "sections": [
+          {
+            "min_id": 3672966,
+            "max_id": 3679685,
+            "count": 6720
+          }
+        ],
+        "components": null,
+        "component_count": null,
+        "stats": {
+          "count": 6720,
+          "min": 1.225,
+          "max": 1.225,
+          "mean": 1.2249999999999996,
+          "std": 4.440892098500626e-16,
+          "p1": 1.225,
+          "p25": 1.225,
+          "p50": 1.225,
+          "p75": 1.225,
+          "p99": 1.225
+        }
+      },
+      {
+        "field": "SV_FLUX",
+        "semantic": "mass_flux",
+        "zone": null,
+        "unit": "kg/s",
+        "note": "面质量流量",
+        "phase": 2,
+        "location": "faces",
+        "coverage": 1.0,
+        "defined_values": 3844867,
+        "undefined_values": 0,
+        "sections": [
+          {
+            "min_id": 1,
+            "max_id": 3844867,
+            "count": 3844867
+          }
+        ],
+        "components": null,
+        "component_count": null,
+        "stats": {
+          "count": 1922434,
+          "min": 0.0,
+          "max": 3.364562988281268e-12,
+          "mean": 3.662642875503443e-14,
+          "std": 3.4601715803917934e-13,
+          "p1": 0.0,
+          "p25": 0.0,
+          "p50": 0.0,
+          "p75": 0.0,
+          "p99": 3.364562988281244e-12
+        }
+      },
+      {
+        "field": "SV_VOF",
+        "semantic": "volume_fraction",
+        "zone": null,
+        "unit": "1",
+        "note": "相体积分数（VOF）",
+        "phase": 2,
+        "location": "faces",
+        "coverage": 1.0,
+        "defined_values": 3844867,
+        "undefined_values": 0,
+        "sections": [
+          {
+            "min_id": 1,
+            "max_id": 3844867,
+            "count": 3844867
+          }
+        ],
+        "components": null,
+        "component_count": null,
+        "stats": {
+          "count": 1922434,
+          "min": 0.0,
+          "max": 1.0,
+          "mean": 0.9682765163467475,
+          "std": 0.173162908801107,
+          "p1": 0.0,
+          "p25": 1.0,
+          "p50": 1.0,
+          "p75": 1.0,
+          "p99": 1.0
+        }
+      },
+      {
+        "field": "SV_WALL_DIFFUSIVE_BC_MFLUX",
+        "semantic": "wall_diffusive_mass_flux",
+        "zone": null,
+        "unit": "kg/(m^2*s)",
+        "note": "壁面扩散质量通量",
+        "phase": 2,
+        "location": "faces",
+        "coverage": 0.043,
+        "defined_values": 165182,
+        "undefined_values": 3679685,
+        "sections": [
+          {
+            "min_id": 3679686,
+            "max_id": 3844867,
+            "count": 165182
+          }
+        ],
+        "components": null,
+        "component_count": null,
+        "stats": {
+          "count": 165182,
+          "min": 0.0,
+          "max": 0.0,
+          "mean": 0.0,
+          "std": 0.0,
+          "p1": 0.0,
+          "p25": 0.0,
+          "p50": 0.0,
+          "p75": 0.0,
+          "p99": 0.0
+        }
+      },
+      {
+        "field": "SV_DENSITY",
+        "semantic": "density",
+        "zone": null,
+        "unit": "kg/m^3",
+        "note": "密度",
+        "phase": 3,
+        "location": "cells",
+        "coverage": 1.0,
+        "defined_values": 1521243,
+        "undefined_values": 0,
+        "sections": [
+          {
+            "min_id": 1,
+            "max_id": 1521243,
+            "count": 1521243
+          }
+        ],
+        "components": null,
+        "component_count": null,
+        "stats": {
+          "count": 1521243,
+          "min": 998.2,
+          "max": 998.2,
+          "mean": 998.1999999999999,
+          "std": 1.1368683772161603e-13,
+          "p1": 998.2,
+          "p25": 998.2,
+          "p50": 998.2,
+          "p75": 998.2,
+          "p99": 998.2
+        }
+      },
+      {
+        "field": "SV_DENSITY_M1",
+        "semantic": "density_previous",
+        "zone": null,
+        "unit": "kg/m^3",
+        "note": "上一时间步密度",
+        "phase": 3,
+        "location": "cells",
+        "coverage": 1.0,
+        "defined_values": 1521243,
+        "undefined_values": 0,
+        "sections": [
+          {
+            "min_id": 1,
+            "max_id": 1521243,
+            "count": 1521243
+          }
+        ],
+        "components": null,
+        "component_count": null,
+        "stats": {
+          "count": 1521243,
+          "min": 998.2,
+          "max": 998.2,
+          "mean": 998.1999999999999,
+          "std": 1.1368683772161603e-13,
+          "p1": 998.2,
+          "p25": 998.2,
+          "p50": 998.2,
+          "p75": 998.2,
+          "p99": 998.2
+        }
+      },
+      {
+        "field": "SV_MU_LAM",
+        "semantic": "viscosity",
+        "zone": null,
+        "unit": "kg/(m*s)",
+        "note": "层流粘度",
+        "phase": 3,
+        "location": "cells",
+        "coverage": 1.0,
+        "defined_values": 1521243,
+        "undefined_values": 0,
+        "sections": [
+          {
+            "min_id": 1,
+            "max_id": 1521243,
+            "count": 1521243
+          }
+        ],
+        "components": null,
+        "component_count": null,
+        "stats": {
+          "count": 1521243,
+          "min": 0.001003,
+          "max": 0.001003,
+          "mean": 0.0010030000000000004,
+          "std": 4.336808689942018e-19,
+          "p1": 0.001003,
+          "p25": 0.001003,
+          "p50": 0.001003,
+          "p75": 0.001003,
+          "p99": 0.001003
+        }
+      },
+      {
+        "field": "SV_VOF",
+        "semantic": "volume_fraction",
+        "zone": null,
+        "unit": "1",
+        "note": "相体积分数（VOF）",
+        "phase": 3,
+        "location": "cells",
+        "coverage": 1.0,
+        "defined_values": 1521243,
+        "undefined_values": 0,
+        "sections": [
+          {
+            "min_id": 1,
+            "max_id": 1521243,
+            "count": 1521243
+          }
+        ],
+        "components": null,
+        "component_count": null,
+        "stats": {
+          "count": 1521243,
+          "min": 0.0,
+          "max": 1.0,
+          "mean": 0.026748881323449727,
+          "std": 0.15942651365552957,
+          "p1": 0.0,
+          "p25": 0.0,
+          "p50": 0.0,
+          "p75": 0.0,
+          "p99": 1.0
+        }
+      },
+      {
+        "field": "SV_VOF_M1",
+        "semantic": "volume_fraction_previous",
+        "zone": null,
+        "unit": "1",
+        "note": "上一时间步相体积分数",
+        "phase": 3,
+        "location": "cells",
+        "coverage": 1.0,
+        "defined_values": 1521243,
+        "undefined_values": 0,
+        "sections": [
+          {
+            "min_id": 1,
+            "max_id": 1521243,
+            "count": 1521243
+          }
+        ],
+        "components": null,
+        "component_count": null,
+        "stats": {
+          "count": 1521243,
+          "min": 0.0,
+          "max": 1.0,
+          "mean": 0.026748881323449727,
+          "std": 0.15942651365552957,
+          "p1": 0.0,
+          "p25": 0.0,
+          "p50": 0.0,
+          "p75": 0.0,
+          "p99": 1.0
+        }
+      },
+      {
+        "field": "SV_DENSITY",
+        "semantic": "density",
+        "zone": null,
+        "unit": "kg/m^3",
+        "note": "密度",
+        "phase": 3,
+        "location": "faces",
+        "coverage": 0.0017,
+        "defined_values": 6720,
+        "undefined_values": 3838147,
+        "sections": [
+          {
+            "min_id": 3672966,
+            "max_id": 3679685,
+            "count": 6720
+          }
+        ],
+        "components": null,
+        "component_count": null,
+        "stats": {
+          "count": 6720,
+          "min": 998.2,
+          "max": 998.2,
+          "mean": 998.2000000000002,
+          "std": 1.1368683772161603e-13,
+          "p1": 998.2,
+          "p25": 998.2,
+          "p50": 998.2,
+          "p75": 998.2,
+          "p99": 998.2
+        }
+      },
+      {
+        "field": "SV_FLUX",
+        "semantic": "mass_flux",
+        "zone": null,
+        "unit": "kg/s",
+        "note": "面质量流量",
+        "phase": 3,
+        "location": "faces",
+        "coverage": 1.0,
+        "defined_values": 3844867,
+        "undefined_values": 0,
+        "sections": [
+          {
+            "min_id": 1,
+            "max_id": 3844867,
+            "count": 3844867
+          }
+        ],
+        "components": null,
+        "component_count": null,
+        "stats": {
+          "count": 1922434,
+          "min": 0.0,
+          "max": 0.0,
+          "mean": 0.0,
+          "std": 0.0,
+          "p1": 0.0,
+          "p25": 0.0,
+          "p50": 0.0,
+          "p75": 0.0,
+          "p99": 0.0
+        }
+      },
+      {
+        "field": "SV_VOF",
+        "semantic": "volume_fraction",
+        "zone": null,
+        "unit": "1",
+        "note": "相体积分数（VOF）",
+        "phase": 3,
+        "location": "faces",
+        "coverage": 1.0,
+        "defined_values": 3844867,
+        "undefined_values": 0,
+        "sections": [
+          {
+            "min_id": 1,
+            "max_id": 3844867,
+            "count": 3844867
+          }
+        ],
+        "components": null,
+        "component_count": null,
+        "stats": {
+          "count": 1922434,
+          "min": 0.0,
+          "max": 1.0,
+          "mean": 0.031723483653252484,
+          "std": 0.173162908801107,
+          "p1": 0.0,
+          "p25": 0.0,
+          "p50": 0.0,
+          "p75": 0.0,
+          "p99": 1.0
+        }
+      },
+      {
+        "field": "SV_WALL_DIFFUSIVE_BC_MFLUX",
+        "semantic": "wall_diffusive_mass_flux",
+        "zone": null,
+        "unit": "kg/(m^2*s)",
+        "note": "壁面扩散质量通量",
+        "phase": 3,
+        "location": "faces",
+        "coverage": 0.043,
+        "defined_values": 165182,
+        "undefined_values": 3679685,
+        "sections": [
+          {
+            "min_id": 3679686,
+            "max_id": 3844867,
+            "count": 165182
+          }
+        ],
+        "components": null,
+        "component_count": null,
+        "stats": {
+          "count": 165182,
+          "min": 0.0,
+          "max": 0.0,
+          "mean": 0.0,
+          "std": 0.0,
+          "p1": 0.0,
+          "p25": 0.0,
+          "p50": 0.0,
+          "p75": 0.0,
+          "p99": 0.0
+        }
+      }
+    ],
+    "zone_results": [
+      {
+        "zone": "interior--fluid_top",
+        "type": "interior",
+        "faces": 3672965,
+        "stats": {
+          "count": 1836483,
+          "min": 0.0,
+          "max": 0.0,
+          "mean": 0.0,
+          "std": 0.0,
+          "p1": 0.0,
+          "p25": 0.0,
+          "p50": 0.0,
+          "p75": 0.0,
+          "p99": 0.0
+        },
+        "field": "SV_P",
+        "phase": 1,
+        "unit": "Pa"
+      },
+      {
+        "zone": "interior--fluid_top",
+        "type": "interior",
+        "faces": 3672965,
+        "stats": {
+          "count": 1836483,
+          "min": 0.0,
+          "max": 1.0,
+          "mean": 0.9667917952012315,
+          "std": 0.1770295544812994,
+          "p1": 0.0,
+          "p25": 1.0,
+          "p50": 1.0,
+          "p75": 1.0,
+          "p99": 1.0
+        },
+        "field": "SV_VOF",
+        "phase": 2,
+        "unit": "1"
+      },
+      {
+        "zone": "interior--fluid_top",
+        "type": "interior",
+        "faces": 3672965,
+        "stats": {
+          "count": 1836483,
+          "min": 0.0,
+          "max": 1.0,
+          "mean": 0.03320820479876851,
+          "std": 0.1770295544812994,
+          "p1": 0.0,
+          "p25": 0.0,
+          "p50": 0.0,
+          "p75": 0.0,
+          "p99": 1.0
+        },
+        "field": "SV_VOF",
+        "phase": 3,
+        "unit": "1"
+      },
+      {
+        "zone": "interior--fluid_top",
+        "type": "interior",
+        "faces": 3672965,
+        "stats": {
+          "count": 1836483,
+          "min": 0.0,
+          "max": 3.364562988281268e-12,
+          "mean": 3.83406173306564e-14,
+          "std": 3.539288763415769e-13,
+          "p1": 0.0,
+          "p25": 0.0,
+          "p50": 0.0,
+          "p75": 0.0,
+          "p99": 3.364562988281246e-12
+        },
+        "field": "SV_FLUX",
+        "phase": 1,
+        "unit": "kg/s"
+      },
+      {
+        "zone": "interior--fluid_top",
+        "type": "interior",
+        "faces": 3672965,
+        "stats": {
+          "count": 1836483,
+          "min": 0.0,
+          "max": 3.364562988281268e-12,
+          "mean": 3.83406173306564e-14,
+          "std": 3.539288763415769e-13,
+          "p1": 0.0,
+          "p25": 0.0,
+          "p50": 0.0,
+          "p75": 0.0,
+          "p99": 3.364562988281246e-12
+        },
+        "field": "SV_FLUX",
+        "phase": 2,
+        "unit": "kg/s"
+      },
+      {
+        "zone": "interior--fluid_top",
+        "type": "interior",
+        "faces": 3672965,
+        "stats": {
+          "count": 1836483,
+          "min": 0.0,
+          "max": 0.0,
+          "mean": 0.0,
+          "std": 0.0,
+          "p1": 0.0,
+          "p25": 0.0,
+          "p50": 0.0,
+          "p75": 0.0,
+          "p99": 0.0
+        },
+        "field": "SV_FLUX",
+        "phase": 3,
+        "unit": "kg/s"
+      },
+      {
+        "zone": "top_inlet",
+        "type": "velocity-inlet",
+        "faces": 1466,
+        "stats": {
+          "count": 1466,
+          "min": 0.0,
+          "max": 0.0,
+          "mean": 0.0,
+          "std": 0.0,
+          "p1": 0.0,
+          "p25": 0.0,
+          "p50": 0.0,
+          "p75": 0.0,
+          "p99": 0.0
+        },
+        "field": "SV_P",
+        "phase": 1,
+        "unit": "Pa"
+      },
+      {
+        "zone": "top_inlet",
+        "type": "velocity-inlet",
+        "faces": 1466,
+        "stats": {
+          "count": 1466,
+          "min": 1.0,
+          "max": 1.0,
+          "mean": 1.0,
+          "std": 0.0,
+          "p1": 1.0,
+          "p25": 1.0,
+          "p50": 1.0,
+          "p75": 1.0,
+          "p99": 1.0
+        },
+        "field": "SV_VOF",
+        "phase": 2,
+        "unit": "1"
+      },
+      {
+        "zone": "top_inlet",
+        "type": "velocity-inlet",
+        "faces": 1466,
+        "stats": {
+          "count": 1466,
+          "min": 0.0,
+          "max": 0.0,
+          "mean": 0.0,
+          "std": 0.0,
+          "p1": 0.0,
+          "p25": 0.0,
+          "p50": 0.0,
+          "p75": 0.0,
+          "p99": 0.0
+        },
+        "field": "SV_VOF",
+        "phase": 3,
+        "unit": "1"
+      },
+      {
+        "zone": "top_inlet",
+        "type": "velocity-inlet",
+        "faces": 1466,
+        "stats": {
+          "count": 1466,
+          "min": -0.0,
+          "max": -0.0,
+          "mean": 0.0,
+          "std": 0.0,
+          "p1": -0.0,
+          "p25": 0.0,
+          "p50": -0.0,
+          "p75": -0.0,
+          "p99": 0.0
+        },
+        "field": "SV_FLUX",
+        "phase": 1,
+        "unit": "kg/s"
+      },
+      {
+        "zone": "top_inlet",
+        "type": "velocity-inlet",
+        "faces": 1466,
+        "stats": {
+          "count": 1466,
+          "min": -0.0,
+          "max": -0.0,
+          "mean": 0.0,
+          "std": 0.0,
+          "p1": -0.0,
+          "p25": 0.0,
+          "p50": -0.0,
+          "p75": -0.0,
+          "p99": 0.0
+        },
+        "field": "SV_FLUX",
+        "phase": 2,
+        "unit": "kg/s"
+      },
+      {
+        "zone": "top_inlet",
+        "type": "velocity-inlet",
+        "faces": 1466,
+        "stats": {
+          "count": 1466,
+          "min": -0.0,
+          "max": -0.0,
+          "mean": 0.0,
+          "std": 0.0,
+          "p1": -0.0,
+          "p25": 0.0,
+          "p50": -0.0,
+          "p75": -0.0,
+          "p99": 0.0
+        },
+        "field": "SV_FLUX",
+        "phase": 3,
+        "unit": "kg/s"
+      },
+      {
+        "zone": "side_inlet",
+        "type": "velocity-inlet",
+        "faces": 5254,
+        "stats": {
+          "count": 5254,
+          "min": 0.0,
+          "max": 0.0,
+          "mean": 0.0,
+          "std": 0.0,
+          "p1": 0.0,
+          "p25": 0.0,
+          "p50": 0.0,
+          "p75": 0.0,
+          "p99": 0.0
+        },
+        "field": "SV_P",
+        "phase": 1,
+        "unit": "Pa"
+      },
+      {
+        "zone": "side_inlet",
+        "type": "velocity-inlet",
+        "faces": 5254,
+        "stats": {
+          "count": 5254,
+          "min": 1.0,
+          "max": 1.0,
+          "mean": 1.0,
+          "std": 0.0,
+          "p1": 1.0,
+          "p25": 1.0,
+          "p50": 1.0,
+          "p75": 1.0,
+          "p99": 1.0
+        },
+        "field": "SV_VOF",
+        "phase": 2,
+        "unit": "1"
+      },
+      {
+        "zone": "side_inlet",
+        "type": "velocity-inlet",
+        "faces": 5254,
+        "stats": {
+          "count": 5254,
+          "min": 0.0,
+          "max": 0.0,
+          "mean": 0.0,
+          "std": 0.0,
+          "p1": 0.0,
+          "p25": 0.0,
+          "p50": 0.0,
+          "p75": 0.0,
+          "p99": 0.0
+        },
+        "field": "SV_VOF",
+        "phase": 3,
+        "unit": "1"
+      },
+      {
+        "zone": "side_inlet",
+        "type": "velocity-inlet",
+        "faces": 5254,
+        "stats": {
+          "count": 5254,
+          "min": -0.0,
+          "max": -0.0,
+          "mean": 0.0,
+          "std": 0.0,
+          "p1": -0.0,
+          "p25": 0.0,
+          "p50": -0.0,
+          "p75": -0.0,
+          "p99": 0.0
+        },
+        "field": "SV_FLUX",
+        "phase": 1,
+        "unit": "kg/s"
+      },
+      {
+        "zone": "side_inlet",
+        "type": "velocity-inlet",
+        "faces": 5254,
+        "stats": {
+          "count": 5254,
+          "min": -0.0,
+          "max": -0.0,
+          "mean": 0.0,
+          "std": 0.0,
+          "p1": -0.0,
+          "p25": 0.0,
+          "p50": -0.0,
+          "p75": -0.0,
+          "p99": 0.0
+        },
+        "field": "SV_FLUX",
+        "phase": 2,
+        "unit": "kg/s"
+      },
+      {
+        "zone": "side_inlet",
+        "type": "velocity-inlet",
+        "faces": 5254,
+        "stats": {
+          "count": 5254,
+          "min": -0.0,
+          "max": -0.0,
+          "mean": 0.0,
+          "std": 0.0,
+          "p1": -0.0,
+          "p25": 0.0,
+          "p50": -0.0,
+          "p75": -0.0,
+          "p99": 0.0
+        },
+        "field": "SV_FLUX",
+        "phase": 3,
+        "unit": "kg/s"
+      },
+      {
+        "zone": "wall",
+        "type": "wall",
+        "faces": 165182,
+        "stats": {
+          "count": 165182,
+          "min": 0.0,
+          "max": 0.0,
+          "mean": 0.0,
+          "std": 0.0,
+          "p1": 0.0,
+          "p25": 0.0,
+          "p50": 0.0,
+          "p75": 0.0,
+          "p99": 0.0
+        },
+        "field": "SV_P",
+        "phase": 1,
+        "unit": "Pa"
+      },
+      {
+        "zone": "wall",
+        "type": "wall",
+        "faces": 165182,
+        "stats": {
+          "count": 165182,
+          "min": 1.0,
+          "max": 1.0,
+          "mean": 1.0,
+          "std": 0.0,
+          "p1": 1.0,
+          "p25": 1.0,
+          "p50": 1.0,
+          "p75": 1.0,
+          "p99": 1.0
+        },
+        "field": "SV_VOF",
+        "phase": 2,
+        "unit": "1"
+      },
+      {
+        "zone": "wall",
+        "type": "wall",
+        "faces": 165182,
+        "stats": {
+          "count": 165182,
+          "min": 0.0,
+          "max": 0.0,
+          "mean": 0.0,
+          "std": 0.0,
+          "p1": 0.0,
+          "p25": 0.0,
+          "p50": 0.0,
+          "p75": 0.0,
+          "p99": 0.0
+        },
+        "field": "SV_VOF",
+        "phase": 3,
+        "unit": "1"
+      },
+      {
+        "zone": "wall",
+        "type": "wall",
+        "faces": 165182,
+        "stats": {
+          "count": 165182,
+          "min": 0.0,
+          "max": 0.0,
+          "mean": 0.0,
+          "std": 0.0,
+          "p1": 0.0,
+          "p25": 0.0,
+          "p50": 0.0,
+          "p75": 0.0,
+          "p99": 0.0
+        },
+        "field": "SV_FLUX",
+        "phase": 1,
+        "unit": "kg/s"
+      },
+      {
+        "zone": "wall",
+        "type": "wall",
+        "faces": 165182,
+        "stats": {
+          "count": 165182,
+          "min": 0.0,
+          "max": 0.0,
+          "mean": 0.0,
+          "std": 0.0,
+          "p1": 0.0,
+          "p25": 0.0,
+          "p50": 0.0,
+          "p75": 0.0,
+          "p99": 0.0
+        },
+        "field": "SV_FLUX",
+        "phase": 2,
+        "unit": "kg/s"
+      },
+      {
+        "zone": "wall",
+        "type": "wall",
+        "faces": 165182,
+        "stats": {
+          "count": 165182,
+          "min": 0.0,
+          "max": 0.0,
+          "mean": 0.0,
+          "std": 0.0,
+          "p1": 0.0,
+          "p25": 0.0,
+          "p50": 0.0,
+          "p75": 0.0,
+          "p99": 0.0
+        },
+        "field": "SV_FLUX",
+        "phase": 3,
+        "unit": "kg/s"
+      },
+      {
+        "zone": "wall",
+        "type": "wall",
+        "faces": 165182,
+        "stats": {
+          "count": 165182,
+          "min": 0.0,
+          "max": 0.0,
+          "mean": 0.0,
+          "std": 0.0,
+          "p1": 0.0,
+          "p25": 0.0,
+          "p50": 0.0,
+          "p75": 0.0,
+          "p99": 0.0
+        },
+        "field": "SV_WALL_DIFFUSIVE_BC_MFLUX",
+        "phase": 1,
+        "unit": "kg/(m^2*s)"
+      },
+      {
+        "zone": "wall",
+        "type": "wall",
+        "faces": 165182,
+        "stats": {
+          "count": 165182,
+          "min": 0.0,
+          "max": 0.0,
+          "mean": 0.0,
+          "std": 0.0,
+          "p1": 0.0,
+          "p25": 0.0,
+          "p50": 0.0,
+          "p75": 0.0,
+          "p99": 0.0
+        },
+        "field": "SV_WALL_DIFFUSIVE_BC_MFLUX",
+        "phase": 2,
+        "unit": "kg/(m^2*s)"
+      },
+      {
+        "zone": "wall",
+        "type": "wall",
+        "faces": 165182,
+        "stats": {
+          "count": 165182,
+          "min": 0.0,
+          "max": 0.0,
+          "mean": 0.0,
+          "std": 0.0,
+          "p1": 0.0,
+          "p25": 0.0,
+          "p50": 0.0,
+          "p75": 0.0,
+          "p99": 0.0
+        },
+        "field": "SV_WALL_DIFFUSIVE_BC_MFLUX",
+        "phase": 3,
+        "unit": "kg/(m^2*s)"
+      }
+    ],
+    "derived": {
+      "velocity_magnitude": [
+        {
+          "phase": 1,
+          "stats": {
+            "count": 1521243,
+            "min": 0.0,
+            "max": 50.0,
+            "mean": 1.3386421498734915,
+            "std": 8.07094447312436,
+            "p1": 0.0,
+            "p25": 0.0,
+            "p50": 0.0,
+            "p75": 0.0,
+            "p99": 50.0
+          }
+        }
+      ],
+      "phase_distribution": [
+        {
+          "phase": 2,
+          "material": "air",
+          "stats": {
+            "count": 1521243,
+            "min": 0.0,
+            "max": 1.0,
+            "mean": 0.9732511186765503,
+            "std": 0.1594265136555296,
+            "p1": 0.0,
+            "p25": 1.0,
+            "p50": 1.0,
+            "p75": 1.0,
+            "p99": 1.0
+          },
+          "interface_cells": 5392,
+          "volume": 8.827611262337785e-14
+        },
+        {
+          "phase": 3,
+          "material": "water-liquid",
+          "stats": {
+            "count": 1521243,
+            "min": 0.0,
+            "max": 1.0,
+            "mean": 0.026748881323449727,
+            "std": 0.15942651365552957,
+            "p1": 0.0,
+            "p25": 0.0,
+            "p50": 0.0,
+            "p75": 0.0,
+            "p99": 1.0
+          },
+          "interface_cells": 5392,
+          "volume": 5.238875430681577e-16
+        }
+      ],
+      "droplet": {
+        "phase": 3,
+        "material": "water-liquid",
+        "criterion": "cell VOF > 0.5",
+        "metric_scope": "droplet",
+        "film_top_z_m": null,
+        "cells": 40728,
+        "volume_m3": 5.243568420410157e-16,
+        "centroid": [
+          1.1566009451888973e-21,
+          -4.115517796928691e-21,
+          9.00371059222237e-06
+        ],
+        "bbox": {
+          "xmin": -4.804687500000001e-06,
+          "xmax": 4.804687500000001e-06,
+          "ymin": -4.804687500000001e-06,
+          "ymax": 4.804687500000001e-06,
+          "zmin": 4.179687499999993e-06,
+          "zmax": 1.3789062499999996e-05
+        },
+        "diameter_m": 9.993283877497436e-06,
+        "height_m": 1.371245357646147e-05,
+        "equivalent_sphere_radius_m": 5.002411836852551e-06,
+        "spreading_ratio": 0.9993,
+        "splat_note": "diameter/height 由 VOF>0.5 单元重心估计，非界面重构精确值",
+        "film_contaminated": false,
+        "initial_drop_diameter_m": 1e-05,
+        "surface_type": "dry"
+      },
+      "wetted_area": {
+        "zone": "wall",
+        "criterion": "相邻单元水相 VOF > 0.5",
+        "wetted_faces": 0,
+        "total_faces": 165182,
+        "wetted_area_m2": 0.0,
+        "zone_area_m2": 8.0498434584797e-09
+      }
+    },
+    "rendered_views": [
+      {
+        "view": "mesh_overview",
+        "path": "viz/cae__fluent_cff_mesh_overview.png",
+        "mime_type": "image/png",
+        "bytes": 173847,
+        "sha256": "1cb23dc8ce8ce1978ec2476fc8dedd23af016c741ac84433006904cb24b3cf5b",
+        "width": 1430,
+        "height": 520,
+        "error": null
+      },
+      {
+        "view": "field_slices",
+        "path": "viz/cae__fluent_cff_field_slices.png",
+        "mime_type": "image/png",
+        "bytes": 121158,
+        "sha256": "af0ada21a04233a5e2e799c58ac7d2c8cb8cfce984a94a1cf8561dffd655fa9e",
+        "width": 1794,
+        "height": 520,
+        "error": null
+      },
+      {
+        "view": "field_statistics",
+        "path": "viz/cae__fluent_cff_field_statistics.png",
+        "mime_type": "image/png",
+        "bytes": 47001,
+        "sha256": "1fdd06714f1e3b50b0231c82bb72aa0c310434b9f50e7f2daec98a57b1e40b7e",
+        "width": 1716,
+        "height": 468,
+        "error": null
+      },
+      {
+        "view": "droplet_profile",
+        "path": "viz/cae__fluent_cff_droplet_profile.png",
+        "mime_type": "image/png",
+        "bytes": 48862,
+        "sha256": "4e84d37ec4c9ef4a0e0323649f70783bc95945e8989858791a30fc727791d3f8",
+        "width": 806,
+        "height": 520,
+        "error": null
+      }
+    ],
+    "visual": {
+      "kind": "vlm",
+      "summary": "CAE 视觉判断：多相流CFD仿真结果；主要特征：网格概览显示规则六面体网格、截面云图呈现液滴/液体区域轮廓、相分数云图存在明显高低值分区、速度场云图在液滴内部与外部区分、液滴轮廓曲线随高度变化、直方图呈双峰分布",
+      "model": "deepseek-flash",
+      "provider": "deepseek",
+      "analyzed_at": "2026-10-30T13:42:04+08:00",
+      "profile": {
+        "primary_class": "flow_field",
+        "display_name_zh": "多相流CFD仿真结果",
+        "aliases_zh": [
+          "多相流场仿真",
+          "液滴流动模拟",
+          "VOF多相流分析",
+          "CFD流场云图"
+        ],
+        "aliases_en": [
+          "multiphase flow simulation",
+          "VOF simulation",
+          "CFD flow field",
+          "droplet flow analysis"
+        ],
+        "shape_traits": [
+          "网格概览显示规则六面体网格",
+          "截面云图呈现液滴/液体区域轮廓",
+          "相分数云图存在明显高低值分区",
+          "速度场云图在液滴内部与外部区分",
+          "液滴轮廓曲线随高度变化",
+          "直方图呈双峰分布"
+        ],
+        "functional_guess": "模拟多相流中液滴形成、运动或壁面附近的流场分布，用于分析相分布、速度场与压力场。",
+        "confidence": 0.78,
+        "evidence": [
+          "mesh_overview视图展示壁面区域网格与粗糙度放大图，坐标单位为μm",
+          "field_slices视图显示VOF相分数、速度、压力三个云图切片，含液滴/液体形状",
+          "field_statistics视图给出VOF、速度、压力直方图，分布呈双峰特征",
+          "droplet_profile视图显示液滴最大半径与VOF加权平均半径随高度变化曲线"
+        ],
+        "search_text_zh": "多相流CFD仿真 液滴 VOF 相分数 速度云图 压力云图 壁面网格",
+        "search_text_en": "multiphase flow CFD simulation droplet VOF phase fraction velocity contour pressure contour wall mesh",
+        "objects": [
+          {
+            "name_zh": "液滴",
+            "name_en": "droplet",
+            "count": 1,
+            "confidence": 0.85
+          },
+          {
+            "name_zh": "壁面网格",
+            "name_en": "wall mesh",
+            "count": 1,
+            "confidence": 0.8
+          },
+          {
+            "name_zh": "流场切片",
+            "name_en": "flow field slice",
+            "count": 3,
+            "confidence": 0.8
+          }
+        ]
+      },
+      "error": null
+    }
+  }
+}

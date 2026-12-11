@@ -1,0 +1,319 @@
+{
+  "schema_version": "2.0",
+  "data_type": "cae",
+  "source": {
+    "primary_format": "NASTRAN_OP2",
+    "files": [
+      {
+        "role": "result",
+        "path": "C:\\files\\北航期间\\CAX数据解析\\test_workspace\\cae\\nastran\\plate.op2",
+        "format": "Nastran OP2",
+        "bytes": 18936,
+        "sha256": "25d51e5305768b011596a2faa3903a618dd1653c6aeb52e5abe6cb375b04c615",
+        "hash_skipped": false,
+        "hash_skip_reason": null
+      }
+    ],
+    "parser": {
+      "name": "cae_pipeline.op2",
+      "version": "0.2"
+    },
+    "parsed_at": "2026-10-30T13:45:44+08:00",
+    "solver": "MSC Nastran OP2",
+    "dataset": null
+  },
+  "meta": {
+    "validation": {
+      "is_valid": true,
+      "warnings": [],
+      "errors": []
+    },
+    "provenance": {
+      "source_files": [
+        "C:\\files\\北航期间\\CAX数据解析\\test_workspace\\cae\\nastran\\plate.op2"
+      ],
+      "steps": [
+        "op2_open",
+        "read_geom",
+        "read_results",
+        "eigen_extract",
+        "render_views",
+        "visual_describe",
+        "schema_validate"
+      ]
+    },
+    "capabilities": {
+      "geometry": true,
+      "mesh": true,
+      "setup": true,
+      "results": true,
+      "render": true,
+      "vision": true
+    },
+    "tags": [
+      "nastran",
+      "op2",
+      "structural"
+    ],
+    "domain": "commercial_aircraft"
+  },
+  "content": {
+    "analysis": {
+      "physics": "structural_static",
+      "solver": "MSC Nastran OP2 (via pyNastran)",
+      "models": {
+        "subcases": [],
+        "mode_count": 0,
+        "eigenvalue_count": 0
+      },
+      "phases": [],
+      "time": {},
+      "units": {
+        "note": "OP2 未显式声明单位，按求解器约定"
+      },
+      "operating_conditions": {}
+    },
+    "mesh": {
+      "dimension": 3,
+      "nodes": 36,
+      "faces": 0,
+      "cells": 25,
+      "boundary_faces": 0,
+      "interior_faces": 0,
+      "bbox": {
+        "xmin": 0.0,
+        "ymin": 0.0,
+        "zmin": 0.0,
+        "xmax": 10.0,
+        "ymax": 10.0,
+        "zmax": 0.0
+      },
+      "extent": {
+        "x": 10.0,
+        "y": 10.0,
+        "z": 0.0
+      },
+      "cell_types": {
+        "CQUAD4": 25
+      },
+      "zones": {},
+      "quality": {
+        "faces_not_applicable": true,
+        "result_side": true
+      }
+    },
+    "setup": {
+      "properties": {
+        "count": 1,
+        "types": {
+          "PSHELL": 1
+        }
+      },
+      "materials": {
+        "count": 1,
+        "types": {
+          "MAT1": 1
+        }
+      }
+    },
+    "field_catalog": {
+      "displacements": [
+        1
+      ],
+      "eigenvectors": [],
+      "eigenvalues": [],
+      "result_tables": [
+        "cquad4_stress"
+      ]
+    },
+    "results": [
+      {
+        "field": "displacement_subcase1",
+        "semantic": "nodal_displacement_magnitude",
+        "zone": null,
+        "unit": null,
+        "note": null,
+        "phase": 0,
+        "location": "node",
+        "coverage": 1.0,
+        "defined_values": null,
+        "undefined_values": null,
+        "sections": [],
+        "components": null,
+        "component_count": null,
+        "stats": {
+          "count": 36,
+          "min": 0.0,
+          "max": 3.7992191209923476e-05,
+          "mean": 1.4531599895740834e-05,
+          "std": 1.047895176466334e-05,
+          "p1": 0.0,
+          "p25": 5.385766598919872e-06,
+          "p50": 1.3885568023397354e-05,
+          "p75": 2.2545309548149817e-05,
+          "p99": 3.7992191209923476e-05
+        }
+      },
+      {
+        "field": "CQUAD4_stress",
+        "semantic": "stress",
+        "zone": "CQUAD4",
+        "unit": null,
+        "note": null,
+        "phase": 0,
+        "location": "element",
+        "coverage": 1.0,
+        "defined_values": null,
+        "undefined_values": null,
+        "sections": [],
+        "components": [
+          "fiber_distance",
+          "normal_x",
+          "normal_y",
+          "shear_xy",
+          "angle",
+          "major",
+          "minor",
+          "von_mises"
+        ],
+        "component_count": 8,
+        "stats": {
+          "count": 2000,
+          "min": -85.76590728759766,
+          "max": 418.0054931640625,
+          "mean": 77.11764129757881,
+          "std": 100.34319811467039,
+          "p1": -68.85586547851562,
+          "p25": 9.880984241537535e-14,
+          "p50": 13.756794929504395,
+          "p75": 185.52586364746094,
+          "p99": 377.88618682861323,
+          "component_max": [
+            0.15000000596046448,
+            384.1116638183594,
+            63.17759323120117,
+            30.177080154418945,
+            13.299054145812988,
+            386.6004638671875,
+            60.36106872558594,
+            418.0054931640625
+          ],
+          "component_labels": [
+            "fiber_distance",
+            "normal_x",
+            "normal_y",
+            "shear_xy",
+            "angle",
+            "major",
+            "minor",
+            "von_mises"
+          ]
+        }
+      }
+    ],
+    "zone_results": [],
+    "derived": {
+      "max_displacement": {
+        "subcase1": 3.7992191209923476e-05
+      },
+      "result_tables": [
+        {
+          "table": "cquad4_stress",
+          "object": "CQUAD4",
+          "kind": "stress",
+          "subcase": "1",
+          "count": 250,
+          "components": 8,
+          "max": 418.0054931640625,
+          "min": -85.76590728759766,
+          "max_component": "von_mises"
+        }
+      ]
+    },
+    "rendered_views": [
+      {
+        "view": "iso",
+        "path": "viz/plate_iso.png",
+        "mime_type": "image/png",
+        "bytes": 52897,
+        "sha256": "6e0098b4fcb9edaf5665861a0ec31c5ed8b85b8f89e18c0bd9ee9b12b95a2c78",
+        "width": 832,
+        "height": 624,
+        "error": null
+      },
+      {
+        "view": "front",
+        "path": "viz/plate_front.png",
+        "mime_type": "image/png",
+        "bytes": 14123,
+        "sha256": "69b55219ae3aa62399f389cd9c0492d9674205efdfb826d410e29d2ce80137e3",
+        "width": 832,
+        "height": 624,
+        "error": null
+      },
+      {
+        "view": "top",
+        "path": "viz/plate_top.png",
+        "mime_type": "image/png",
+        "bytes": 33478,
+        "sha256": "d5861f75d1a609358d454497b85672f6d617a9295704c6ae5a5a63803e1281b1",
+        "width": 832,
+        "height": 624,
+        "error": null
+      }
+    ],
+    "visual": {
+      "kind": "vlm",
+      "summary": "CAE 视觉判断：平板静力结构仿真云图；主要特征：矩形薄板、四边形网格、网格线随结果轻微变形、等值云图着色、右侧竖向colorbar、科学计数法1e-5量级",
+      "model": "deepseek-flash",
+      "provider": "deepseek",
+      "analyzed_at": "2026-10-30T13:45:44+08:00",
+      "profile": {
+        "primary_class": "structural_result",
+        "display_name_zh": "平板静力结构仿真云图",
+        "aliases_zh": [
+          "平板有限元分析",
+          "平板位移云图",
+          "板结构静力分析"
+        ],
+        "aliases_en": [
+          "plate structural analysis",
+          "plate static simulation",
+          "plate displacement contour"
+        ],
+        "shape_traits": [
+          "矩形薄板",
+          "四边形网格",
+          "网格线随结果轻微变形",
+          "等值云图着色",
+          "右侧竖向colorbar",
+          "科学计数法1e-5量级"
+        ],
+        "functional_guess": "展示平板在静力载荷下的位移或应力分布结果，用于有限元网格与结构响应可视化",
+        "confidence": 0.82,
+        "evidence": [
+          "isometric视角可见矩形平板四边形网格及颜色渐变",
+          "top视角显示5x5网格随变形略有错动，右侧色标范围0到3e-5",
+          "front视角退化为一条水平线，说明板体极薄且结果沿板厚一致"
+        ],
+        "search_text_zh": "平板 静力结构仿真 位移云图 四边形网格 有限元",
+        "search_text_en": "plate static structural FEA displacement contour quad mesh",
+        "objects": [
+          {
+            "name_zh": "平板",
+            "name_en": "plate",
+            "count": 1,
+            "confidence": 0.9
+          },
+          {
+            "name_zh": "四边形网格",
+            "name_en": "quad mesh",
+            "count": 25,
+            "confidence": 0.85
+          }
+        ]
+      },
+      "error": null
+    }
+  }
+}

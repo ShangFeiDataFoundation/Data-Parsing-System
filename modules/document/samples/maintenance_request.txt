@@ -1,0 +1,19 @@
+AIRCRAFT MAINTENANCE SERVICE REQUEST
+
+Request Number: SR-2026-0147
+Submission Date: September 5, 2026
+Requested By: Emily Carter
+Department: Flight Operations
+Aircraft Model: A320-200
+Registration Number: N482AC
+Location: Hangar 3
+Priority: High
+
+Issue Description: Abnormal vibration was reported during engine start. Inspect the left engine mount and record all findings.
+
+Required Action: Perform visual inspection, torque verification, and vibration test.
+
+Assigned Technician: Michael Reed
+Target Completion Date: September 8, 2026
+Approval Status: Pending Review
+

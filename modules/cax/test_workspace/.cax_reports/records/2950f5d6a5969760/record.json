@@ -1,0 +1,311 @@
+{
+  "schema_version": "2.0",
+  "data_type": "cae",
+  "source": {
+    "primary_format": "NASTRAN_BDF",
+    "files": [
+      {
+        "role": "model",
+        "path": "C:\\files\\北航期间\\CAX数据解析\\test_workspace\\cae\\nastran\\freedlm.bdf",
+        "format": "Nastran BDF",
+        "bytes": 541316,
+        "sha256": "5ce0718d7fb07394406c030e0c822b89d83cab8cdf62ea12c13fedfa39953b9b",
+        "hash_skipped": false,
+        "hash_skip_reason": null
+      }
+    ],
+    "parser": {
+      "name": "cae_pipeline.nastran",
+      "version": "0.2"
+    },
+    "parsed_at": "2026-10-30T13:42:09+08:00",
+    "solver": "Nastran BDF (input deck)",
+    "dataset": null
+  },
+  "meta": {
+    "validation": {
+      "is_valid": true,
+      "warnings": [],
+      "errors": []
+    },
+    "provenance": {
+      "source_files": [
+        "C:\\files\\北航期间\\CAX数据解析\\test_workspace\\cae\\nastran\\freedlm.bdf"
+      ],
+      "steps": [
+        "bdf_open",
+        "include_expand",
+        "card_parse",
+        "grid_bbox",
+        "render_views",
+        "visual_describe",
+        "schema_validate"
+      ]
+    },
+    "capabilities": {
+      "geometry": true,
+      "mesh": true,
+      "setup": true,
+      "results": false,
+      "render": true,
+      "vision": true
+    },
+    "tags": [
+      "nastran",
+      "bdf",
+      "structural"
+    ],
+    "domain": "commercial_aircraft"
+  },
+  "content": {
+    "analysis": {
+      "physics": "aeroelastic_flutter",
+      "solver": "Nastran BDF (input deck)",
+      "models": {
+        "sol": 144,
+        "subcases": 2
+      },
+      "phases": [],
+      "time": {},
+      "units": {
+        "note": "BDF 未显式声明单位，按求解器约定"
+      },
+      "operating_conditions": {}
+    },
+    "mesh": {
+      "dimension": 3,
+      "nodes": 3197,
+      "faces": 0,
+      "cells": 4494,
+      "boundary_faces": 0,
+      "interior_faces": 0,
+      "bbox": {
+        "xmin": 0.0,
+        "ymin": -180.0,
+        "zmin": -16.9764,
+        "xmax": 335.386,
+        "ymax": 180.0,
+        "zmax": 63.0121
+      },
+      "extent": {
+        "x": 335.386,
+        "y": 360.0,
+        "z": 79.9885
+      },
+      "cell_types": {
+        "CBAR": 537,
+        "CQUAD4": 3454,
+        "CTRIA3": 278,
+        "CROD": 225
+      },
+      "zones": {},
+      "quality": {
+        "faces_not_applicable": true,
+        "result_fields": false
+      }
+    },
+    "setup": {
+      "properties": {
+        "count": 46,
+        "ids": [
+          33,
+          45,
+          47,
+          1,
+          4,
+          7,
+          8,
+          9,
+          10,
+          12,
+          13,
+          14,
+          16,
+          19,
+          20,
+          21,
+          22,
+          24,
+          26,
+          27,
+          29,
+          34,
+          35,
+          37,
+          39,
+          40,
+          42,
+          48,
+          50,
+          51,
+          53,
+          5,
+          6,
+          11,
+          23,
+          25,
+          31,
+          36,
+          38,
+          44,
+          52,
+          54,
+          2,
+          3,
+          30,
+          46
+        ]
+      },
+      "materials": {
+        "count": 6,
+        "ids": [
+          2,
+          3,
+          4,
+          5,
+          1,
+          74
+        ]
+      },
+      "constraints": {
+        "cards": 0
+      },
+      "loads": {
+        "cards": 0
+      },
+      "aero": {
+        "cards": 86
+      }
+    },
+    "field_catalog": {},
+    "results": [],
+    "zone_results": [],
+    "derived": {
+      "card_total": 8374,
+      "included_files": [],
+      "top_cards": {
+        "CQUAD4": 3454,
+        "GRID": 3197,
+        "CBAR": 537,
+        "MONPNT1": 331,
+        "CTRIA3": 278,
+        "CROD": 225,
+        "CONM2": 49,
+        "AECOMP": 45,
+        "PCOMP": 28,
+        "AEFACT": 24,
+        "AELIST": 23,
+        "RBE2": 20,
+        "PAERO1": 18,
+        "CAERO1": 18,
+        "SET1": 18
+      }
+    },
+    "rendered_views": [
+      {
+        "view": "iso",
+        "path": "viz/freedlm_iso.png",
+        "mime_type": "image/png",
+        "bytes": 183182,
+        "sha256": "5ee57f9e101cc0040f29694f8cd5d6e01857356c10e2dc4d252b41e7b6ad333f",
+        "width": 832,
+        "height": 624,
+        "error": null
+      },
+      {
+        "view": "front",
+        "path": "viz/freedlm_front.png",
+        "mime_type": "image/png",
+        "bytes": 77395,
+        "sha256": "cad800e6c570418727e962c081cf003d6a0521d2d154a705f9b9e76a4915da63",
+        "width": 832,
+        "height": 624,
+        "error": null
+      },
+      {
+        "view": "top",
+        "path": "viz/freedlm_top.png",
+        "mime_type": "image/png",
+        "bytes": 89494,
+        "sha256": "5a87fce2dfec9e29a95094b5a77281d736e5b0e8cae959873539aedb3d80ddbc",
+        "width": 832,
+        "height": 624,
+        "error": null
+      }
+    ],
+    "visual": {
+      "kind": "vlm",
+      "summary": "CAE 视觉判断：飞机气动弹性颤振仿真云图；主要特征：完整固定翼飞机外形、表面网格/线框覆盖、后掠翼与平尾垂尾、机身隆起座舱区、等值云图色标、尾翼区域高值",
+      "model": "deepseek-flash",
+      "provider": "deepseek",
+      "analyzed_at": "2026-10-30T13:42:09+08:00",
+      "profile": {
+        "primary_class": "structural_result",
+        "display_name_zh": "飞机气动弹性颤振仿真云图",
+        "aliases_zh": [
+          "气动弹性分析",
+          "颤振仿真",
+          "飞行器结构变形云图",
+          "整机有限元结果"
+        ],
+        "aliases_en": [
+          "aeroelastic flutter simulation",
+          "flutter analysis",
+          "aircraft structural deformation contour",
+          "full aircraft FEA result"
+        ],
+        "shape_traits": [
+          "完整固定翼飞机外形",
+          "表面网格/线框覆盖",
+          "后掠翼与平尾垂尾",
+          "机身隆起座舱区",
+          "等值云图色标",
+          "尾翼区域高值"
+        ],
+        "functional_guess": "用于评估飞机气动弹性颤振特性及结构变形分布",
+        "confidence": 0.92,
+        "evidence": [
+          "轴测视图显示完整飞机线框网格与彩色标量云图",
+          "前视图显示垂尾/平尾区域出现明显变形与高值",
+          "俯视图显示机翼和尾翼平面形状及网格划分",
+          "元数据 physics 为 aeroelastic_flutter，cells 为 4494"
+        ],
+        "search_text_zh": "飞机 气动弹性 颤振 仿真 云图 网格 变形 尾翼 高值",
+        "search_text_en": "aircraft aeroelastic flutter simulation contour mesh deformation tail high value",
+        "objects": [
+          {
+            "name_zh": "飞机整机",
+            "name_en": "aircraft",
+            "count": 1,
+            "confidence": 0.95
+          },
+          {
+            "name_zh": "机翼",
+            "name_en": "wing",
+            "count": 2,
+            "confidence": 0.9
+          },
+          {
+            "name_zh": "机身",
+            "name_en": "fuselage",
+            "count": 1,
+            "confidence": 0.9
+          },
+          {
+            "name_zh": "垂尾",
+            "name_en": "vertical tail",
+            "count": 1,
+            "confidence": 0.9
+          },
+          {
+            "name_zh": "平尾",
+            "name_en": "horizontal tail",
+            "count": 2,
+            "confidence": 0.9
+          }
+        ]
+      },
+      "error": null
+    }
+  }
+}

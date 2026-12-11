@@ -1,0 +1,624 @@
+{
+  "schema_version": "2.0",
+  "data_type": "cae",
+  "source": {
+    "primary_format": "CGNS",
+    "files": [
+      {
+        "role": "model",
+        "path": "C:\\files\\北航期间\\CAX数据解析\\test_workspace\\cae\\cgns\\bump_hdf5.cgns.gz",
+        "format": "CGNS",
+        "bytes": 6414020,
+        "sha256": "222549e86af387e2a2df729cf3f5d533162b079659ff4c01a2324fc5247d614f",
+        "hash_skipped": false,
+        "hash_skip_reason": null
+      }
+    ],
+    "parser": {
+      "name": "cae_pipeline.cgns",
+      "version": "0.2"
+    },
+    "parsed_at": "2026-10-30T13:48:08+08:00",
+    "solver": "CGNS 3.21",
+    "dataset": null
+  },
+  "meta": {
+    "validation": {
+      "is_valid": true,
+      "warnings": [],
+      "errors": []
+    },
+    "provenance": {
+      "source_files": [
+        "C:\\files\\北航期间\\CAX数据解析\\test_workspace\\cae\\cgns\\bump_hdf5.cgns.gz"
+      ],
+      "steps": [
+        "cgns_open",
+        "cgns_bases",
+        "cgns_zones",
+        "cgns_mesh",
+        "cgns_fields",
+        "render_views",
+        "visual_describe",
+        "schema_validate"
+      ]
+    },
+    "capabilities": {
+      "geometry": true,
+      "mesh": true,
+      "setup": true,
+      "results": true,
+      "render": true,
+      "vision": true
+    },
+    "tags": [
+      "cgns",
+      "hdf5",
+      "cfd"
+    ],
+    "domain": "commercial_aircraft"
+  },
+  "content": {
+    "analysis": {
+      "physics": "fluid_flow",
+      "solver": "CGNS 3.21",
+      "models": {},
+      "phases": [],
+      "time": {},
+      "units": {},
+      "operating_conditions": {}
+    },
+    "mesh": {
+      "dimension": 3,
+      "nodes": 36562,
+      "faces": 0,
+      "cells": 18000,
+      "boundary_faces": 0,
+      "interior_faces": 0,
+      "bbox": {
+        "xmin": -3.198855,
+        "ymin": -0.03545155047023854,
+        "zmin": 0.3749857211490577,
+        "xmax": 4.429148,
+        "ymax": 0.03545155047023854,
+        "zmax": 4.062345312448125
+      },
+      "extent": {
+        "x": 7.628003,
+        "y": 0.07090310094047708,
+        "z": 3.6873595912990673
+      },
+      "cell_types": {
+        "STRUCTURED": 18000
+      },
+      "zones": {
+        "Zone   1": {
+          "name": "Zone   1",
+          "type": "Structured",
+          "vertex_sizes": [
+            2,
+            181,
+            101
+          ],
+          "cell_sizes": [
+            1,
+            180,
+            100
+          ],
+          "nodes": 36562,
+          "cells": 18000,
+          "surface_elements": 0,
+          "elements": []
+        }
+      },
+      "quality": {
+        "storage": "HDF5",
+        "faces_estimated": true
+      }
+    },
+    "setup": {
+      "boundary_conditions": [
+        {
+          "name": "Ilo_Seg   1",
+          "type": "UserDefined",
+          "point_range": [
+            [
+              1,
+              1,
+              1
+            ],
+            [
+              1,
+              181,
+              101
+            ]
+          ],
+          "location": null,
+          "zone": "Zone   1"
+        },
+        {
+          "name": "Ihi_Seg   1",
+          "type": "UserDefined",
+          "point_range": [
+            [
+              2,
+              1,
+              1
+            ],
+            [
+              2,
+              181,
+              101
+            ]
+          ],
+          "location": null,
+          "zone": "Zone   1"
+        },
+        {
+          "name": "Jlo_Seg   1",
+          "type": "BCFarfield",
+          "point_range": [
+            [
+              1,
+              1,
+              1
+            ],
+            [
+              2,
+              1,
+              101
+            ]
+          ],
+          "location": null,
+          "zone": "Zone   1"
+        },
+        {
+          "name": "Jhi_Seg   1",
+          "type": "BCFarfield",
+          "point_range": [
+            [
+              1,
+              181,
+              1
+            ],
+            [
+              2,
+              181,
+              101
+            ]
+          ],
+          "location": null,
+          "zone": "Zone   1"
+        },
+        {
+          "name": "Klo_Seg   1",
+          "type": "BCWallViscousHeatFlux",
+          "point_range": [
+            [
+              1,
+              1,
+              1
+            ],
+            [
+              2,
+              181,
+              1
+            ]
+          ],
+          "location": null,
+          "zone": "Zone   1"
+        },
+        {
+          "name": "Khi_Seg   1",
+          "type": "BCFarfield",
+          "point_range": [
+            [
+              1,
+              1,
+              101
+            ],
+            [
+              2,
+              181,
+              101
+            ]
+          ],
+          "location": null,
+          "zone": "Zone   1"
+        }
+      ],
+      "units": {}
+    },
+    "field_catalog": {
+      "fields": [
+        {
+          "name": "Density",
+          "zone": "Zone   1",
+          "location": "CellCenter",
+          "count": 55692
+        },
+        {
+          "name": "MomentumX",
+          "zone": "Zone   1",
+          "location": "CellCenter",
+          "count": 55692
+        },
+        {
+          "name": "MomentumY",
+          "zone": "Zone   1",
+          "location": "CellCenter",
+          "count": 55692
+        },
+        {
+          "name": "MomentumZ",
+          "zone": "Zone   1",
+          "location": "CellCenter",
+          "count": 55692
+        },
+        {
+          "name": "EnergyStagnationDensity",
+          "zone": "Zone   1",
+          "location": "CellCenter",
+          "count": 55692
+        },
+        {
+          "name": "ViscosityEddy",
+          "zone": "Zone   1",
+          "location": "CellCenter",
+          "count": 55692
+        },
+        {
+          "name": "TurbulentDistance",
+          "zone": "Zone   1",
+          "location": "CellCenter",
+          "count": 55692
+        },
+        {
+          "name": "TurbulentDissipationRate",
+          "zone": "Zone   1",
+          "location": "CellCenter",
+          "count": 55692
+        },
+        {
+          "name": "TurbulentEnergyKinetic",
+          "zone": "Zone   1",
+          "location": "CellCenter",
+          "count": 55692
+        }
+      ]
+    },
+    "results": [
+      {
+        "field": "Density",
+        "semantic": "Density",
+        "zone": "Zone   1",
+        "unit": null,
+        "note": null,
+        "phase": 0,
+        "location": "CellCenter",
+        "coverage": 1.0,
+        "defined_values": null,
+        "undefined_values": null,
+        "sections": [],
+        "components": null,
+        "component_count": null,
+        "stats": {
+          "count": 55692,
+          "min": 0.43879671324614655,
+          "max": 1.751238738715695,
+          "mean": 0.9157289077835243,
+          "std": 0.10827688107871447,
+          "p1": 0.5813558541085443,
+          "p25": 0.865335448500759,
+          "p50": 0.9460423209013766,
+          "p75": 0.9987481770006337,
+          "p99": 1.067834747625913
+        }
+      },
+      {
+        "field": "MomentumX",
+        "semantic": "MomentumX",
+        "zone": "Zone   1",
+        "unit": null,
+        "note": null,
+        "phase": 0,
+        "location": "CellCenter",
+        "coverage": 1.0,
+        "defined_values": null,
+        "undefined_values": null,
+        "sections": [],
+        "components": null,
+        "component_count": null,
+        "stats": {
+          "count": 55692,
+          "min": -0.09367515399027801,
+          "max": 0.8876739328367451,
+          "mean": 0.5863731585913422,
+          "std": 0.3338996534137059,
+          "p1": -0.07292148487572142,
+          "p25": 0.34852512534850555,
+          "p50": 0.7380576637961946,
+          "p75": 0.8743554621113991,
+          "p99": 0.8862661043210287
+        }
+      },
+      {
+        "field": "MomentumY",
+        "semantic": "MomentumY",
+        "zone": "Zone   1",
+        "unit": null,
+        "note": null,
+        "phase": 0,
+        "location": "CellCenter",
+        "coverage": 1.0,
+        "defined_values": null,
+        "undefined_values": null,
+        "sections": [],
+        "components": null,
+        "component_count": null,
+        "stats": {
+          "count": 55692,
+          "min": -0.003003623172598546,
+          "max": 0.003003623082209586,
+          "mean": 5.198650327705695e-11,
+          "std": 0.00047907229050094186,
+          "p1": -0.0016293314910282516,
+          "p25": -1.0584109971358806e-05,
+          "p50": 0.0,
+          "p75": 1.0583739856303267e-05,
+          "p99": 0.001629330849822448
+        }
+      },
+      {
+        "field": "MomentumZ",
+        "semantic": "MomentumZ",
+        "zone": "Zone   1",
+        "unit": null,
+        "note": null,
+        "phase": 0,
+        "location": "CellCenter",
+        "coverage": 1.0,
+        "defined_values": null,
+        "undefined_values": null,
+        "sections": [],
+        "components": null,
+        "component_count": null,
+        "stats": {
+          "count": 55692,
+          "min": -0.083370076830904,
+          "max": 0.17210306386043836,
+          "mean": -0.0009045352788799823,
+          "std": 0.033612280990059855,
+          "p1": -0.07558106323725815,
+          "p25": -0.007988847325205335,
+          "p50": -0.00016650886346013965,
+          "p75": 0.002086810789950622,
+          "p99": 0.13782309792151334
+        }
+      },
+      {
+        "field": "EnergyStagnationDensity",
+        "semantic": "EnergyStagnationDensity",
+        "zone": "Zone   1",
+        "unit": null,
+        "note": null,
+        "phase": 0,
+        "location": "CellCenter",
+        "coverage": 1.0,
+        "defined_values": null,
+        "undefined_values": null,
+        "sections": [],
+        "components": null,
+        "component_count": null,
+        "stats": {
+          "count": 55692,
+          "min": 0.8139386608395105,
+          "max": 3.982539754517295,
+          "mean": 1.9518929767995747,
+          "std": 0.24657484428771897,
+          "p1": 1.2187833765438718,
+          "p25": 1.8021706424373913,
+          "p50": 1.9976102772304405,
+          "p75": 2.16425024538339,
+          "p99": 2.283178969869576
+        }
+      },
+      {
+        "field": "ViscosityEddy",
+        "semantic": "ViscosityEddy",
+        "zone": "Zone   1",
+        "unit": null,
+        "note": null,
+        "phase": 0,
+        "location": "CellCenter",
+        "coverage": 1.0,
+        "defined_values": null,
+        "undefined_values": null,
+        "sections": [],
+        "components": null,
+        "component_count": null,
+        "stats": {
+          "count": 55692,
+          "min": 0.0,
+          "max": 0.0006278795424402917,
+          "mean": 5.780524202672276e-05,
+          "std": 0.00011831268001219067,
+          "p1": 6.060998426128767e-14,
+          "p25": 2.781013680557863e-09,
+          "p50": 3.129353666580061e-06,
+          "p75": 5.5019915014871214e-05,
+          "p99": 0.0005433787006129038
+        }
+      },
+      {
+        "field": "TurbulentDistance",
+        "semantic": "TurbulentDistance",
+        "zone": "Zone   1",
+        "unit": null,
+        "note": null,
+        "phase": 0,
+        "location": "CellCenter",
+        "coverage": 1.0,
+        "defined_values": null,
+        "undefined_values": null,
+        "sections": [],
+        "components": null,
+        "component_count": null,
+        "stats": {
+          "count": 55692,
+          "min": 9.408281937897554e-06,
+          "max": 3.5144130000000002,
+          "mean": 0.3956840886298615,
+          "std": 0.7874272253617381,
+          "p1": 1.0000000000007975e-05,
+          "p25": 0.0019699976666296697,
+          "p50": 0.025721227146215962,
+          "p75": 0.3292565149223903,
+          "p99": 3.4551700234333396
+        }
+      },
+      {
+        "field": "TurbulentDissipationRate",
+        "semantic": "TurbulentDissipationRate",
+        "zone": "Zone   1",
+        "unit": null,
+        "note": null,
+        "phase": 0,
+        "location": "CellCenter",
+        "coverage": 1.0,
+        "defined_values": null,
+        "undefined_values": null,
+        "sections": [],
+        "components": null,
+        "component_count": null,
+        "stats": {
+          "count": 55692,
+          "min": 0.9612679665197492,
+          "max": 11318089.949096816,
+          "mean": 74198.62797296321,
+          "std": 719812.4341083592,
+          "p1": 1.0157814566220607,
+          "p25": 1.4975800608809984,
+          "p50": 16.307591545302408,
+          "p75": 131.83738767081024,
+          "p99": 490671.6934833358
+        }
+      },
+      {
+        "field": "TurbulentEnergyKinetic",
+        "semantic": "TurbulentEnergyKinetic",
+        "zone": "Zone   1",
+        "unit": null,
+        "note": null,
+        "phase": 0,
+        "location": "CellCenter",
+        "coverage": 1.0,
+        "defined_values": null,
+        "undefined_values": null,
+        "sections": [],
+        "components": null,
+        "component_count": null,
+        "stats": {
+          "count": 55692,
+          "min": -1.9603163335447163e-06,
+          "max": 0.02448700958448817,
+          "mean": 0.002583014304377268,
+          "std": 0.004177525534489527,
+          "p1": 2.577674689671456e-09,
+          "p25": 4.499493688753229e-09,
+          "p50": 0.0008567051288472203,
+          "p75": 0.003060734089951293,
+          "p99": 0.020651586330437004
+        }
+      }
+    ],
+    "zone_results": [],
+    "derived": {
+      "zone_count": 1,
+      "base_count": 1
+    },
+    "rendered_views": [
+      {
+        "view": "iso",
+        "path": "viz/bump_hdf5_iso.png",
+        "mime_type": "image/png",
+        "bytes": 166235,
+        "sha256": "005cdec3c54e532289832195d881cb7421a2f5390785a397dd4686b168b49157",
+        "width": 832,
+        "height": 624,
+        "error": null
+      },
+      {
+        "view": "front",
+        "path": "viz/bump_hdf5_front.png",
+        "mime_type": "image/png",
+        "bytes": 66997,
+        "sha256": "d1a34e45a5c477a68127b379bf22de1f71186c9adb327525182bb4d4511cff51",
+        "width": 832,
+        "height": 624,
+        "error": null
+      },
+      {
+        "view": "top",
+        "path": "viz/bump_hdf5_top.png",
+        "mime_type": "image/png",
+        "bytes": 16804,
+        "sha256": "0c3200424a456b30dc4bfc7c036affc1d71781dea784a6fdc57c38ea2e81ff83",
+        "width": 832,
+        "height": 624,
+        "error": null
+      }
+    ],
+    "visual": {
+      "kind": "vlm",
+      "summary": "CAE 视觉判断：凸起绕流网格与标量场；主要特征：结构化四边形网格、底部存在局部凸起、竖直方向标量值由低到高渐变、等值面/截面云图叠加网格线",
+      "model": "deepseek-flash",
+      "provider": "deepseek",
+      "analyzed_at": "2026-10-30T13:48:08+08:00",
+      "profile": {
+        "primary_class": "flow_field",
+        "display_name_zh": "凸起绕流网格与标量场",
+        "aliases_zh": [
+          "凸包流场",
+          "bump绕流仿真",
+          "网格标量场云图"
+        ],
+        "aliases_en": [
+          "bump flow field",
+          "bump mesh scalar field",
+          "structured grid flow field"
+        ],
+        "shape_traits": [
+          "结构化四边形网格",
+          "底部存在局部凸起",
+          "竖直方向标量值由低到高渐变",
+          "等值面/截面云图叠加网格线"
+        ],
+        "functional_guess": "展示凸起几何附近流场标量分布及其结构化网格离散",
+        "confidence": 0.72,
+        "evidence": [
+          "iso视角可见底部局部凸起与整体竖直方向色标渐变",
+          "front视角网格线规则且垂直方向颜色由紫到黄变化",
+          "top视角呈一条水平线，说明为薄片/截面投影"
+        ],
+        "search_text_zh": "凸起绕流 结构化网格 标量场云图",
+        "search_text_en": "bump flow structured mesh scalar field contour",
+        "objects": [
+          {
+            "name_zh": "结构化网格",
+            "name_en": "structured grid",
+            "count": 1,
+            "confidence": 0.9
+          },
+          {
+            "name_zh": "凸起几何",
+            "name_en": "bump geometry",
+            "count": 1,
+            "confidence": 0.75
+          }
+        ]
+      },
+      "error": null
+    }
+  }
+}

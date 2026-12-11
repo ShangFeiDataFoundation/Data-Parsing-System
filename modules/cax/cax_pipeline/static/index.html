@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CAD/CAE 模型解析</title>
+  <link rel="stylesheet" href="/static/styles.css?v=20261120.4">
+  <link rel="stylesheet" href="/static/light-theme.css?v=20261124">
+  <script>
+    if (new URLSearchParams(location.search).get("embedded") === "1") {
+      document.documentElement.classList.add("embedded");
+    }
+  </script>
+</head>
+<body>
+  <div class="page">
+    <header class="topbar">
+      <div>
+        <div class="eyebrow">CAX DATA PARSING</div>
+        <h1>CAD/CAE 模型解析</h1>
+        <p>提取几何、网格、材料、结果场及质量信息，支持分类检索、性能查看和结果导出。</p>
+      </div>
+      <span id="health" class="status-pill">检查服务中</span>
+    </header>
+
+    <main class="layout">
+      <div class="content">
+        <section class="panel workspace-panel">
+          <div class="section-head">
+            <div>
+              <h2>数据扫描</h2>
+              <p>选择已解压的工作区目录，系统将提取 CAD/CAE 文件信息并生成解析结果。</p>
+            </div>
+          </div>
+          <div class="workspace-row">
+            <input id="workspace" type="text" placeholder="选择或输入待扫描工作区路径">
+            <button id="pickWorkspaceBtn" class="secondary">选择目录</button>
+            <button id="scanBtn" class="primary" disabled>开始扫描</button>
+            <button id="cancelBtn" class="ghost" disabled>取消</button>
+          </div>
+          <label class="checkline">
+            <input id="withVision" type="checkbox" checked>
+            调用视觉模型生成描述；未配置密钥时使用规则摘要
+          </label>
+          <div id="runStatus" class="run-status hidden">
+            <div class="progress-track"><div id="progressBar" class="progress-bar"></div></div>
+            <div class="progress-meta">
+              <span id="runText"></span>
+              <span id="runCounts"></span>
+            </div>
+            <div class="performance-summary">
+              <div class="performance-summary-head">
+                <span>运行性能</span>
+                <button id="performanceDetailBtn" class="mini-btn ghost" type="button">性能详情</button>
+              </div>
+              <div id="performanceCards" class="performance-cards"></div>
+            </div>
+          </div>
+        </section>
+
+        <section class="panel">
+          <div class="section-head search-head">
+            <div>
+              <h2>结果检索</h2>
+              <p>按零件名称、视觉标签、形状特征、标准类别和文件路径检索。</p>
+            </div>
+            <div class="segmented" id="kindFilter">
+              <button class="active" data-kind="">全部</button>
+              <button data-kind="cad">CAD</button>
+              <button data-kind="cae">CAE</button>
+            </div>
+            <button id="matrixViewBtn" class="secondary" disabled>查看总表</button>
+            <button id="matrixExportBtn" class="ghost" disabled>导出总表 CSV</button>
+            <button id="exportBtn" class="ghost" disabled>导出报告</button>
+          </div>
+          <div class="search-row">
+            <input id="query" type="search" placeholder="输入形状或零件名称，例如：螺母、六边形、CFD、液滴">
+            <button id="searchBtn" class="secondary">搜索</button>
+            <button id="clearBtn" class="ghost">清空</button>
+          </div>
+          <div class="classification-row">
+            <select id="layerFilter" aria-label="数据层级">
+              <option value="">全部层级</option>
+              <option value="data">数据</option>
+              <option value="metadata">元数据</option>
+            </select>
+            <select id="categoryFilter" aria-label="数据分类">
+              <option value="">全部分类</option>
+            </select>
+            <span class="hint">可按几何、材料、结果场、质量和来源等分类筛选</span>
+          </div>
+          <div id="resultMeta" class="result-meta">尚未执行扫描</div>
+          <div id="recordGrid" class="record-grid"></div>
+        </section>
+      </div>
+
+      <aside class="side">
+        <section class="panel settings-panel">
+          <div class="section-head">
+            <div>
+              <h2>模型连接</h2>
+              <p>配置兼容 OpenAI Chat Completions 的视觉模型服务。</p>
+            </div>
+          </div>
+          <label>Base URL
+            <input id="baseUrl" type="url" value="https://api.deepseek.com">
+          </label>
+          <label>视觉模型
+            <input id="model" type="text" value="deepseek-flash">
+          </label>
+          <label>超时（秒）
+            <input id="timeout" type="number" min="10" max="600" value="120">
+          </label>
+          <div class="button-row">
+            <button id="saveConfigBtn" class="ghost">保存配置</button>
+            <button id="testConfigBtn" class="secondary">测试连接</button>
+          </div>
+          <div id="configState" class="hint"></div>
+
+          <hr>
+
+          <label>API 密钥
+            <input id="apiKey" type="password" autocomplete="off" placeholder="可选；留空时使用本地配置">
+          </label>
+          <label class="checkline">
+            <input id="rememberKey" type="checkbox" checked>
+            在当前浏览器保存密钥
+          </label>
+        </section>
+
+        <section class="panel note-panel">
+          <h2>检索方式</h2>
+          <p>视觉模型用于生成零件类别、同义词和形状特征；检索时同步匹配相关描述与文件路径。</p>
+          <p>当前采用结构化标签与全文检索，向量检索接口已预留。</p>
+        </section>
+      </aside>
+    </main>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+  <div id="detailModal" class="modal hidden">
+    <div class="modal-card">
+      <button id="closeModal" class="modal-close" aria-label="关闭">×</button>
+      <div id="detailContent"></div>
+    </div>
+  </div>
+  <div id="performanceModal" class="modal hidden">
+    <div class="modal-card performance-modal-card">
+      <button id="closePerformanceModal" class="modal-close" aria-label="关闭">×</button>
+      <div id="performanceContent"></div>
+    </div>
+  </div>
+  <div id="matrixModal" class="modal hidden">
+    <div class="modal-card matrix-modal-card">
+      <button id="closeMatrixModal" class="modal-close" aria-label="关闭">×</button>
+      <div id="matrixContent"></div>
+    </div>
+  </div>
+
+  <script>
+    if (location.protocol === "file:") {
+      document.getElementById("health").textContent = "请通过启动脚本打开";
+      document.getElementById("health").className = "status-pill bad";
+    }
+  </script>
+  <script src="/static/app.js?v=20261120.4"></script>
+</body>
+</html>
